@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Undangan Pernikahan Galih dan Ayu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2e2419;color:#f7efe2;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.65}
+.judul{font-family:'Fraunces',Georgia,serif}
+#gulir{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+#gulir::-webkit-scrollbar{display:none}
+.layar{min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 26px;position:relative}
+.layar:nth-child(odd){background:#2e2419}
+.layar:nth-child(even){background:#3a2d1f}
+.label{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#d9a05b}
+h1{font-size:clamp(46px,13vw,68px);line-height:1.08;font-weight:600}
+h2{font-size:clamp(30px,8vw,40px);line-height:1.15;font-weight:600}
+.lembut{color:#cbb99e}
+.tombol{display:inline-flex;font-weight:700;font-size:15px;border-radius:999px;padding:13px 28px;background:#d9a05b;color:#2e2419;border:none;cursor:pointer;text-decoration:none;box-shadow:0 3px 0 #9a6c33;transition:transform .12s,box-shadow .12s}
+.tombol:active{transform:translateY(2px);box-shadow:0 1px 0 #9a6c33}
+.tombol.garis{background:transparent;color:#f7efe2;border:1.5px solid #8a755a;box-shadow:none}
+.geser{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#a68f6d;animation:naikturun 2s ease-in-out infinite}
+@keyframes naikturun{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+.muncul{opacity:0;transform:translateY(36px) scale(.97);transition:opacity .9s ease,transform .9s cubic-bezier(.22,.9,.3,1);will-change:opacity,transform}
+.muncul.tampil{opacity:1;transform:none}
+.mundur{display:flex;gap:10px;margin-top:28px}
+.mundur div{border:1px solid #8a755a;border-radius:16px;min-width:68px;padding:14px 6px;background:rgba(255,255,255,.04)}
+.mundur b{display:block;font-size:26px;line-height:1.1}
+.mundur span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#cbb99e}
+.peta{width:min(480px,100%);height:270px;border:0;border-radius:18px;margin-top:20px}
+input,select,textarea{width:min(420px,100%);font:inherit;font-size:15px;padding:13px 16px;border:1px solid #8a755a;border-radius:12px;background:rgba(255,255,255,.06);color:#f7efe2}
+select option{color:#2e2419}
+.rsvp{display:grid;gap:12px;margin-top:24px;justify-items:center;width:100%}
+#titik{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;display:grid;gap:9px}
+#titik i{width:7px;height:7px;border-radius:50%;background:#8a755a;display:block;transition:background .3s,transform .3s}
+#titik i.aktif{background:#d9a05b;transform:scale(1.5)}
+#musik{position:fixed;left:16px;bottom:16px;z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid #8a755a;background:#3a2d1f;color:#d9a05b;cursor:pointer;display:none;place-items:center}
+#musik.putar svg{animation:putar 5s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.muncul{opacity:1;transform:none;transition:none}.geser{animation:none}}
+</style>
+</head>
+<body>
+<div id="titik"><i class="aktif"></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="musik" type="button" aria-label="Musik latar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+<div id="gulir">
+  <section class="layar">
+    <p class="label">Undangan Pernikahan</p>
+    <h1 class="judul" style="margin-top:18px">Galih<br/>&amp;<br/>Ayu</h1>
+    <p class="lembut" style="margin-top:18px">Sabtu, 10 April 2027 &middot; Bogor</p>
+    <p class="lembut" style="margin-top:44px;font-size:14px">Kepada Bapak/Ibu/Saudara/i</p>
+    <p id="nama-tamu" style="font-size:20px;font-weight:700;margin:4px 0 28px">Tamu Undangan</p>
+    <button class="tombol" id="buka" type="button">Buka Undangan</button>
+    <p class="geser" id="petunjuk" style="display:none">Geser ke atas</p>
+  </section>
+  <section class="layar">
+    <p class="label muncul">Mempelai Pria</p>
+    <h2 class="judul muncul" style="margin-top:16px">Galih Permana</h2>
+    <p class="lembut muncul" style="margin-top:12px">Putra dari Bapak Joko Permana<br/>dan Ibu Sari Permana</p>
+    <p class="judul muncul" style="font-size:34px;color:#d9a05b;margin:34px 0">&amp;</p>
+    <p class="label muncul">Mempelai Wanita</p>
+    <h2 class="judul muncul" style="margin-top:16px">Ayu Lestari Ningrum</h2>
+    <p class="lembut muncul" style="margin-top:12px">Putri dari Bapak H. Ujang Ningrum<br/>dan Ibu Hj. Yayah Ningrum</p>
+    <p class="geser">Geser ke atas</p>
+  </section>
+  <section class="layar">
+    <p class="label muncul">Menghitung Hari</p>
+    <h2 class="judul muncul" style="margin-top:14px">Sabtu, 10 April 2027</h2>
+    <div class="mundur muncul">
+      <div><b id="m-hari">0</b><span>Hari</span></div>
+      <div><b id="m-jam">0</b><span>Jam</span></div>
+      <div><b id="m-menit">0</b><span>Menit</span></div>
+      <div><b id="m-detik">0</b><span>Detik</span></div>
+    </div>
+    <p class="lembut muncul" style="margin-top:30px;max-width:420px;font-style:italic">"Dan di antara tanda tanda kebesaran-Nya ialah Dia menciptakan pasangan pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya."</p>
+    <p class="lembut muncul" style="font-size:13px;margin-top:8px">QS. Ar-Rum ayat 21</p>
+    <p class="geser">Geser ke atas</p>
+  </section>
+  <section class="layar">
+    <p class="label muncul">Waktu dan Tempat</p>
+    <h2 class="judul muncul" style="margin-top:16px">Akad Nikah</h2>
+    <p class="muncul" style="font-weight:700;color:#d9a05b;margin-top:8px">08.00 sampai 09.30 WIB</p>
+    <p class="lembut muncul">Kediaman Mempelai Wanita<br/>Jl. Raya Tajur No. 88, Bogor</p>
+    <h2 class="judul muncul" style="margin-top:38px">Resepsi</h2>
+    <p class="muncul" style="font-weight:700;color:#d9a05b;margin-top:8px">10.00 sampai 13.00 WIB</p>
+    <p class="lembut muncul">Kebun Raya Bogor, Area Taman<br/>Jl. Ir. H. Juanda No. 13, Bogor</p>
+    <p class="geser">Geser ke atas</p>
+  </section>
+  <section class="layar">
+    <p class="label muncul">Lokasi Resepsi</p>
+    <iframe class="peta muncul" title="Peta lokasi resepsi" loading="lazy" src="https://www.google.com/maps?q=Kebun+Raya+Bogor&output=embed"></iframe>
+    <p class="muncul" style="margin-top:22px"><a class="tombol" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Kebun+Raya+Bogor">Petunjuk Arah di Google Maps</a></p>
+    <p class="label muncul" style="margin-top:44px">Amplop Digital</p>
+    <p class="lembut muncul" style="margin-top:10px">BRI atas nama Galih Permana</p>
+    <p class="muncul" id="nomor-rek" style="font-size:21px;font-weight:800;margin:6px 0 16px">0012 3456 7890</p>
+    <button class="tombol garis muncul" id="salin" type="button">Salin Nomor</button>
+    <p class="geser">Geser ke atas</p>
+  </section>
+  <section class="layar">
+    <p class="label muncul">Konfirmasi Kehadiran</p>
+    <h2 class="judul muncul" style="margin-top:14px">RSVP</h2>
+    <form class="rsvp muncul" id="form-rsvp">
+      <input id="rsvp-nama" type="text" placeholder="Nama Anda" />
+      <select id="rsvp-hadir"><option>Hadir</option><option>Berhalangan</option><option>Masih ragu</option></select>
+      <textarea id="rsvp-ucapan" rows="3" placeholder="Ucapan dan doa"></textarea>
+      <button class="tombol" type="submit">Kirim via WhatsApp</button>
+    </form>
+    <p class="judul muncul" style="font-size:26px;margin-top:40px">Galih &amp; Ayu</p>
+    <p class="lembut muncul" style="font-size:13px;margin-top:8px">beserta keluarga besar<br/>Undangan digital oleh <a href="https://satsetjualan.my.id" style="color:#d9a05b;font-weight:700">Satset Jualan</a>, sampel model Story, data hanya contoh.</p>
+  </section>
+</div>
+<script>
+// Musik latar orisinal WebAudio
+var ctx=null,musikJalan=false,timerMusik=null,langkah=0;
+var nada=[261.63,329.63,392,523.25,392,329.63,293.66,349.23,440,587.33,440,349.23];
+function mainkanNada(){if(!ctx)return;var t=ctx.currentTime;
+var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=nada[langkah%nada.length];
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);
+o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.7);
+if(langkah%4===0){var b=ctx.createOscillator(),g2=ctx.createGain();b.type='triangle';b.frequency.value=nada[langkah%nada.length]/2;
+g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(.07,t+.05);g2.gain.exponentialRampToValueAtTime(.0001,t+2.4);
+b.connect(g2);g2.connect(ctx.destination);b.start(t);b.stop(t+2.5);}langkah++;}
+function mulaiMusik(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();
+if(ctx.state==='suspended')ctx.resume();if(musikJalan)return;musikJalan=true;mainkanNada();
+timerMusik=setInterval(mainkanNada,620);var m=document.getElementById('musik');if(m)m.classList.add('putar');}
+function hentiMusik(){musikJalan=false;clearInterval(timerMusik);var m=document.getElementById('musik');if(m)m.classList.remove('putar');}
+var tamu=new URLSearchParams(location.search).get('to');
+if(tamu){var el=document.getElementById('nama-tamu');if(el)el.textContent=tamu;}
+var pengamat=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('tampil');pengamat.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.muncul').forEach(function(el){pengamat.observe(el);});
+
+var gulir=document.getElementById('gulir');
+gulir.style.overflowY='hidden';
+document.getElementById('buka').addEventListener('click',function(){
+  gulir.style.overflowY='auto';
+  document.getElementById('musik').style.display='grid';
+  document.getElementById('petunjuk').style.display='block';
+  mulaiMusik();
+  gulir.scrollTo({top:window.innerHeight,behavior:'smooth'});
+});
+document.getElementById('musik').addEventListener('click',function(){musikJalan?hentiMusik():mulaiMusik();});
+gulir.addEventListener('scroll',function(){
+  var i=Math.round(gulir.scrollTop/window.innerHeight);
+  document.querySelectorAll('#titik i').forEach(function(t,j){t.classList.toggle('aktif',i===j);});
+},{passive:true});
+var tujuan=new Date('2027-04-10T08:00:00+07:00').getTime();
+function mundur(){var s=Math.max(0,tujuan-Date.now());
+  document.getElementById('m-hari').textContent=Math.floor(s/86400000);
+  document.getElementById('m-jam').textContent=Math.floor(s%86400000/3600000);
+  document.getElementById('m-menit').textContent=Math.floor(s%3600000/60000);
+  document.getElementById('m-detik').textContent=Math.floor(s%60000/1000);}
+mundur();setInterval(mundur,1000);
+document.getElementById('salin').addEventListener('click',function(){var b=this;
+  if(navigator.clipboard)navigator.clipboard.writeText(document.getElementById('nomor-rek').textContent.replace(/\s/g,''));
+  b.textContent='Tersalin';setTimeout(function(){b.textContent='Salin Nomor';},1800);});
+document.getElementById('form-rsvp').addEventListener('submit',function(ev){ev.preventDefault();
+  var nama=document.getElementById('rsvp-nama').value||tamu||'Tamu';
+  var teks='Halo Galih dan Ayu, saya '+nama+'. Konfirmasi kehadiran: '+document.getElementById('rsvp-hadir').value+'. '+document.getElementById('rsvp-ucapan').value;
+  window.open('https://wa.me/6281515682636?text='+encodeURIComponent(teks),'_blank');});
+</script>
+</body>
+</html>

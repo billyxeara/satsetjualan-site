@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Undangan Pernikahan Fajar dan Nadia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f4f1ea;color:#16130e;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6;overflow-x:hidden}
+body.terkunci{overflow:hidden;height:100dvh}
+.bungkus{max-width:720px;margin:0 auto;padding:0 24px}
+.atas{display:flex;justify-content:space-between;border-bottom:2px solid #16130e;padding:18px 0;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+h1{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(64px,17vw,128px);line-height:.92;letter-spacing:-.03em;text-transform:uppercase}
+h1 .garis{-webkit-text-stroke:2px #16130e;color:transparent}
+h2{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(30px,8vw,44px);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase}
+section{padding:64px 0;border-bottom:1px solid #d8d0bf}
+.no{font-family:'Archivo',sans-serif;font-weight:900;color:#b3402a;font-size:15px;letter-spacing:.2em}
+.lembut{color:#6d6455}
+.tombol{display:inline-flex;font-weight:700;font-size:15px;padding:14px 28px;border:2px solid #16130e;background:#16130e;color:#f4f1ea;cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s;box-shadow:4px 4px 0 #b3402a}
+.tombol:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #b3402a}
+.tombol.terang{background:transparent;color:#16130e}
+.muncul{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.9,.3,1);will-change:opacity,transform}
+.muncul.tampil{opacity:1;transform:none}
+#sampul{position:fixed;inset:0;z-index:80;background:#16130e;color:#f4f1ea;display:flex;align-items:flex-end;transition:transform .9s cubic-bezier(.76,0,.24,1);will-change:transform}
+#sampul.buka{transform:translateY(-100%);pointer-events:none}
+.sampul-isi{padding:32px 24px 48px;max-width:720px;margin:0 auto;width:100%}
+#sampul h1 .garis{-webkit-text-stroke:2px #f4f1ea}
+#sampul .tombol{background:#f4f1ea;color:#16130e;border-color:#f4f1ea}
+.baris{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #d8d0bf;padding:16px 0;flex-wrap:wrap}
+.baris b{font-family:'Archivo',sans-serif;text-transform:uppercase}
+.mundur{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+.mundur b{font-family:'Archivo',sans-serif;font-weight:900;font-size:52px;line-height:1;display:block}
+.mundur span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6d6455}
+.peta{width:100%;height:300px;border:2px solid #16130e;margin-top:20px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:13px 16px;border:1.5px solid #16130e;background:#fff;color:#16130e;border-radius:0}
+.rsvp{display:grid;gap:12px;margin-top:24px}
+#musik{position:fixed;right:16px;bottom:16px;z-index:70;width:48px;height:48px;border-radius:50%;border:2px solid #16130e;background:#f4f1ea;color:#16130e;cursor:pointer;display:none;place-items:center}
+#musik.putar svg{animation:putar 5s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.muncul{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body class="terkunci">
+<div id="sampul"><div class="sampul-isi">
+  <p style="letter-spacing:.2em;font-size:12px;font-weight:700;text-transform:uppercase;color:#d8a48f">Undangan Pernikahan, Jakarta</p>
+  <h1 style="margin:18px 0">Fajar<br/><span class="garis">&amp; Nadia</span></h1>
+  <p style="color:#b9b0a0">Minggu, 21 Maret 2027</p>
+  <p style="margin-top:36px;color:#b9b0a0;font-size:14px">Kepada Bapak/Ibu/Saudara/i</p>
+  <p id="nama-tamu" style="font-size:20px;font-weight:700;margin:4px 0 26px">Tamu Undangan</p>
+  <button class="tombol" id="buka" type="button">Buka Undangan</button>
+</div></div>
+<button id="musik" type="button" aria-label="Musik latar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+<main><div class="bungkus">
+  <div class="atas"><span>Fajar &amp; Nadia</span><span>21 . 03 . 2027</span></div>
+  <section style="border-bottom:none;padding-bottom:20px">
+    <p class="no muncul">01, Mempelai</p>
+    <h1 class="muncul" style="margin-top:16px">Fajar<br/><span class="garis">Ramadhan</span></h1>
+    <p class="lembut muncul" style="margin-top:14px">Putra dari Bapak Ir. H. Slamet Ramadhan dan Ibu Hj. Sri Wahyuni</p>
+    <h1 class="muncul" style="margin-top:44px">Nadia<br/><span class="garis">Putri Lestari</span></h1>
+    <p class="lembut muncul" style="margin-top:14px">Putri dari Bapak H. Asep Lestari dan Ibu Hj. Tati Rohayati</p>
+    <p class="lembut muncul" style="margin-top:34px;max-width:520px">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra putri kami, dan mengundang Bapak/Ibu/Saudara/i untuk hadir memberikan doa restu.</p>
+  </section>
+  <section>
+    <p class="no muncul">02, Hitung Mundur</p>
+    <div class="mundur muncul">
+      <div><b id="m-hari">0</b><span>Hari</span></div>
+      <div><b id="m-jam">0</b><span>Jam</span></div>
+      <div><b id="m-menit">0</b><span>Menit</span></div>
+      <div><b id="m-detik">0</b><span>Detik</span></div>
+    </div>
+  </section>
+  <section>
+    <p class="no muncul">03, Acara</p>
+    <div class="baris muncul" style="margin-top:22px"><b>Akad Nikah</b><span>10.00 sampai 11.00 WIB</span></div>
+    <p class="lembut muncul">Masjid Istiqlal, Jl. Taman Wijaya Kusuma, Jakarta Pusat</p>
+    <div class="baris muncul" style="margin-top:18px"><b>Resepsi</b><span>19.00 sampai 21.00 WIB</span></div>
+    <p class="lembut muncul">Balai Kartini, Jl. Gatot Subroto Kav. 37, Jakarta Selatan</p>
+    <iframe class="peta muncul" title="Peta lokasi resepsi" loading="lazy" src="https://www.google.com/maps?q=Balai+Kartini+Jakarta&output=embed"></iframe>
+    <p class="muncul" style="margin-top:20px"><a class="tombol" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Balai+Kartini+Jakarta">Petunjuk Arah di Google Maps</a></p>
+  </section>
+  <section>
+    <p class="no muncul">04, Amplop Digital</p>
+    <p class="lembut muncul" style="margin-top:16px">Doa restu Anda adalah hadiah terindah. Bila berkenan memberi tanda kasih:</p>
+    <div class="baris muncul" style="margin-top:18px"><b>Mandiri</b><span id="nomor-rek" style="font-weight:800;font-size:18px">1370 0123 4567</span></div>
+    <p class="lembut muncul" style="font-size:14px">atas nama Fajar Ramadhan</p>
+    <p class="muncul" style="margin-top:16px"><button class="tombol terang" id="salin" type="button">Salin Nomor</button></p>
+  </section>
+  <section>
+    <p class="no muncul">05, RSVP</p>
+    <h2 class="muncul" style="margin-top:14px">Hadir atau<br/>berhalangan?</h2>
+    <form class="rsvp muncul" id="form-rsvp">
+      <input id="rsvp-nama" type="text" placeholder="Nama Anda" />
+      <select id="rsvp-hadir"><option>Hadir</option><option>Berhalangan</option><option>Masih ragu</option></select>
+      <textarea id="rsvp-ucapan" rows="3" placeholder="Ucapan dan doa"></textarea>
+      <button class="tombol" type="submit" style="justify-content:center">Kirim via WhatsApp</button>
+    </form>
+  </section>
+  <footer style="padding:44px 0 90px;font-size:13px" class="lembut">
+    Fajar &amp; Nadia, beserta keluarga besar.<br/>
+    Undangan digital oleh <a href="https://satsetjualan.my.id" style="color:#b3402a;font-weight:700">Satset Jualan</a>. Sampel model Editorial, data hanya contoh.
+  </footer>
+</div></main>
+<script>
+// Musik latar orisinal WebAudio
+var ctx=null,musikJalan=false,timerMusik=null,langkah=0;
+var nada=[261.63,329.63,392,523.25,392,329.63,293.66,349.23,440,587.33,440,349.23];
+function mainkanNada(){if(!ctx)return;var t=ctx.currentTime;
+var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=nada[langkah%nada.length];
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);
+o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.7);
+if(langkah%4===0){var b=ctx.createOscillator(),g2=ctx.createGain();b.type='triangle';b.frequency.value=nada[langkah%nada.length]/2;
+g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(.07,t+.05);g2.gain.exponentialRampToValueAtTime(.0001,t+2.4);
+b.connect(g2);g2.connect(ctx.destination);b.start(t);b.stop(t+2.5);}langkah++;}
+function mulaiMusik(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();
+if(ctx.state==='suspended')ctx.resume();if(musikJalan)return;musikJalan=true;mainkanNada();
+timerMusik=setInterval(mainkanNada,620);var m=document.getElementById('musik');if(m)m.classList.add('putar');}
+function hentiMusik(){musikJalan=false;clearInterval(timerMusik);var m=document.getElementById('musik');if(m)m.classList.remove('putar');}
+var tamu=new URLSearchParams(location.search).get('to');
+if(tamu){var el=document.getElementById('nama-tamu');if(el)el.textContent=tamu;}
+var pengamat=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('tampil');pengamat.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.muncul').forEach(function(el){pengamat.observe(el);});
+
+document.getElementById('buka').addEventListener('click',function(){
+  document.getElementById('sampul').classList.add('buka');
+  document.body.classList.remove('terkunci');
+  document.getElementById('musik').style.display='grid';
+  mulaiMusik();
+});
+document.getElementById('musik').addEventListener('click',function(){musikJalan?hentiMusik():mulaiMusik();});
+var tujuan=new Date('2027-03-21T10:00:00+07:00').getTime();
+function mundur(){var s=Math.max(0,tujuan-Date.now());
+  document.getElementById('m-hari').textContent=Math.floor(s/86400000);
+  document.getElementById('m-jam').textContent=Math.floor(s%86400000/3600000);
+  document.getElementById('m-menit').textContent=Math.floor(s%3600000/60000);
+  document.getElementById('m-detik').textContent=Math.floor(s%60000/1000);}
+mundur();setInterval(mundur,1000);
+document.getElementById('salin').addEventListener('click',function(){var b=this;
+  if(navigator.clipboard)navigator.clipboard.writeText(document.getElementById('nomor-rek').textContent.replace(/\s/g,''));
+  b.textContent='Tersalin';setTimeout(function(){b.textContent='Salin Nomor';},1800);});
+document.getElementById('form-rsvp').addEventListener('submit',function(ev){ev.preventDefault();
+  var nama=document.getElementById('rsvp-nama').value||tamu||'Tamu';
+  var teks='Halo Fajar dan Nadia, saya '+nama+'. Konfirmasi kehadiran: '+document.getElementById('rsvp-hadir').value+'. '+document.getElementById('rsvp-ucapan').value;
+  window.open('https://wa.me/6281515682636?text='+encodeURIComponent(teks),'_blank');});
+</script>
+</body>
+</html>

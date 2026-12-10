@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Undangan Pernikahan Dimas dan Tania</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0d;color:#f2f0eb;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.65;overflow-x:hidden}
+body.terkunci{overflow:hidden;height:100dvh}
+.bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:.04em}
+.bungkus{max-width:640px;margin:0 auto;padding:0 24px}
+section{padding:76px 0;text-align:center}
+.label{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#c8a24a}
+.lembut{color:#a49e93}
+.tombol{display:inline-flex;font-weight:700;font-size:15px;border-radius:999px;padding:13px 30px;background:#c8a24a;color:#141005;border:none;cursor:pointer;text-decoration:none;box-shadow:0 3px 0 #8a6d2a;transition:transform .12s,box-shadow .12s}
+.tombol:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6d2a}
+.tombol.garis{background:transparent;color:#f2f0eb;border:1.5px solid #4a463e;box-shadow:none}
+.muncul{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,.9,.3,1);will-change:opacity,transform}
+.muncul.tampil{opacity:1;transform:none}
+/* Sampul sinema dengan palang hitam */
+#sampul{position:fixed;inset:0;z-index:80;background:#000;display:flex;flex-direction:column;transition:opacity 1s ease;will-change:opacity}
+#sampul.buka{opacity:0;pointer-events:none}
+.palang{height:9dvh;background:#000;flex:none}
+.poster{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;
+  background:radial-gradient(ellipse at 50% 38%,#2b2620 0%,#141210 55%,#0b0b0d 100%)}
+.poster h1{font-size:clamp(72px,20vw,120px);line-height:.95}
+.poster .dan{color:#c8a24a;font-size:clamp(40px,10vw,56px);line-height:1}
+/* Galeri geser horizontal */
+.galeri{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 24px 20px;scrollbar-width:none}
+.galeri::-webkit-scrollbar{display:none}
+.panel{flex:0 0 78%;max-width:380px;aspect-ratio:3/4;scroll-snap-align:center;border-radius:6px;display:flex;align-items:flex-end;padding:22px;text-align:left;position:relative;overflow:hidden}
+.panel span{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.05em}
+.panel small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;color:#d8d2c6;letter-spacing:.14em;text-transform:uppercase}
+.p1{background:linear-gradient(160deg,#3a3128,#171310)}
+.p2{background:linear-gradient(200deg,#26303a,#10151b)}
+.p3{background:linear-gradient(160deg,#3a2630,#1a1014)}
+.p4{background:linear-gradient(200deg,#2c3626,#12160e)}
+.tanggal-raksasa{font-size:clamp(84px,24vw,150px);line-height:.95;color:#c8a24a}
+.mundur{display:flex;justify-content:center;gap:26px;margin-top:26px}
+.mundur b{font-family:'Bebas Neue',sans-serif;font-size:44px;line-height:1;display:block;font-weight:400}
+.mundur span{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#a49e93}
+.kredit{display:grid;gap:0;max-width:460px;margin:26px auto 0;text-align:left}
+.kredit div{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid #2b2822;flex-wrap:wrap}
+.kredit dt{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#a49e93;padding-top:3px}
+.kredit dd{font-weight:600;text-align:right}
+.peta{width:100%;height:290px;border:0;border-radius:6px;margin-top:22px;filter:grayscale(.35)}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:13px 16px;border:1px solid #4a463e;border-radius:6px;background:#151412;color:#f2f0eb}
+.rsvp{display:grid;gap:12px;margin-top:24px;text-align:left}
+#musik{position:fixed;right:16px;bottom:16px;z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid #4a463e;background:#151412;color:#c8a24a;cursor:pointer;display:none;place-items:center}
+#musik.putar svg{animation:putar 5s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.muncul{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body class="terkunci">
+<div id="sampul">
+  <div class="palang"></div>
+  <div class="poster">
+    <p class="label">Sebuah Undangan Pernikahan</p>
+    <h1 class="bebas" style="margin-top:20px">Dimas</h1>
+    <p class="bebas dan">&amp;</p>
+    <h1 class="bebas">Tania</h1>
+    <p class="lembut" style="margin-top:20px;letter-spacing:.24em;font-size:13px;text-transform:uppercase">08 . 05 . 2027 &middot; Surabaya</p>
+    <p class="lembut" style="margin-top:40px;font-size:14px">Kepada Bapak/Ibu/Saudara/i</p>
+    <p id="nama-tamu" style="font-size:20px;font-weight:700;margin:4px 0 26px">Tamu Undangan</p>
+    <button class="tombol" id="buka" type="button">Buka Undangan</button>
+  </div>
+  <div class="palang"></div>
+</div>
+<button id="musik" type="button" aria-label="Musik latar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+<main>
+<section>
+  <div class="bungkus">
+    <p class="label muncul">Memperkenalkan</p>
+    <p class="bebas muncul" style="font-size:clamp(44px,11vw,64px);line-height:1.05;margin-top:18px">Dimas Aditya</p>
+    <p class="lembut muncul">Putra dari Bapak H. Rudi Aditya dan Ibu Hj. Maya Aditya</p>
+    <p class="bebas muncul" style="font-size:34px;color:#c8a24a;margin:26px 0">dengan</p>
+    <p class="bebas muncul" style="font-size:clamp(44px,11vw,64px);line-height:1.05">Tania Kusuma</p>
+    <p class="lembut muncul">Putri dari Bapak Anton Kusuma dan Ibu Lina Kusuma</p>
+    <p class="lembut muncul" style="margin-top:36px;max-width:480px;margin-left:auto;margin-right:auto">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra putri kami.</p>
+  </div>
+</section>
+<section style="padding-top:10px">
+  <p class="label muncul">Galeri, geser ke samping</p>
+  <div class="galeri muncul" style="margin-top:24px">
+    <div class="panel p1"><div><small>Foto pasangan 01</small><span>Dimas &amp; Tania</span></div></div>
+    <div class="panel p2"><div><small>Foto pasangan 02</small><span>Surabaya</span></div></div>
+    <div class="panel p3"><div><small>Foto pasangan 03</small><span>08 . 05 . 2027</span></div></div>
+    <div class="panel p4"><div><small>Foto pasangan 04</small><span>Sampai Jumpa</span></div></div>
+  </div>
+  <p class="lembut" style="font-size:13px">Pada undangan asli, panel ini berisi foto foto pasangan.</p>
+</section>
+<section>
+  <div class="bungkus">
+    <p class="label muncul">Tayang Perdana</p>
+    <p class="bebas tanggal-raksasa muncul" style="margin-top:14px">08.05.27</p>
+    <p class="lembut muncul">Sabtu, 8 Mei 2027</p>
+    <div class="mundur muncul">
+      <div><b id="m-hari">0</b><span>Hari</span></div>
+      <div><b id="m-jam">0</b><span>Jam</span></div>
+      <div><b id="m-menit">0</b><span>Menit</span></div>
+      <div><b id="m-detik">0</b><span>Detik</span></div>
+    </div>
+    <dl class="kredit muncul">
+      <div><dt>Akad Nikah</dt><dd>11.00 sampai 12.00 WIB</dd></div>
+      <div><dt>Tempat Akad</dt><dd>Masjid Al-Akbar Surabaya</dd></div>
+      <div><dt>Resepsi</dt><dd>18.30 sampai 21.00 WIB</dd></div>
+      <div><dt>Tempat Resepsi</dt><dd>Grand City Convex, Surabaya</dd></div>
+      <div><dt>Alamat</dt><dd>Jl. Walikota Mustajab, Surabaya</dd></div>
+    </dl>
+    <iframe class="peta muncul" title="Peta lokasi resepsi" loading="lazy" src="https://www.google.com/maps?q=Grand+City+Convex+Surabaya&output=embed"></iframe>
+    <p class="muncul" style="margin-top:22px"><a class="tombol" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Grand+City+Convex+Surabaya">Petunjuk Arah di Google Maps</a></p>
+  </div>
+</section>
+<section style="padding-top:10px">
+  <div class="bungkus">
+    <p class="label muncul">Amplop Digital</p>
+    <p class="lembut muncul" style="margin-top:14px">BNI atas nama Dimas Aditya</p>
+    <p class="muncul" id="nomor-rek" style="font-size:22px;font-weight:800;margin:8px 0 18px">0987 6543 21</p>
+    <button class="tombol garis muncul" id="salin" type="button">Salin Nomor</button>
+    <p class="label muncul" style="margin-top:64px">Konfirmasi Kehadiran</p>
+    <p class="bebas muncul" style="font-size:44px;margin-top:12px">RSVP</p>
+    <form class="rsvp muncul" id="form-rsvp">
+      <input id="rsvp-nama" type="text" placeholder="Nama Anda" />
+      <select id="rsvp-hadir"><option>Hadir</option><option>Berhalangan</option><option>Masih ragu</option></select>
+      <textarea id="rsvp-ucapan" rows="3" placeholder="Ucapan dan doa"></textarea>
+      <button class="tombol" type="submit" style="justify-content:center">Kirim via WhatsApp</button>
+    </form>
+    <p class="bebas muncul" style="font-size:36px;margin-top:56px">Dimas &amp; Tania</p>
+    <p class="lembut muncul" style="font-size:13px;margin-top:8px">beserta keluarga besar<br/>Undangan digital oleh <a href="https://satsetjualan.my.id" style="color:#c8a24a;font-weight:700">Satset Jualan</a>, sampel model Sinema, data hanya contoh.</p>
+  </div>
+</section>
+</main>
+<script>
+// Musik latar orisinal WebAudio
+var ctx=null,musikJalan=false,timerMusik=null,langkah=0;
+var nada=[261.63,329.63,392,523.25,392,329.63,293.66,349.23,440,587.33,440,349.23];
+function mainkanNada(){if(!ctx)return;var t=ctx.currentTime;
+var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=nada[langkah%nada.length];
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);
+o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.7);
+if(langkah%4===0){var b=ctx.createOscillator(),g2=ctx.createGain();b.type='triangle';b.frequency.value=nada[langkah%nada.length]/2;
+g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(.07,t+.05);g2.gain.exponentialRampToValueAtTime(.0001,t+2.4);
+b.connect(g2);g2.connect(ctx.destination);b.start(t);b.stop(t+2.5);}langkah++;}
+function mulaiMusik(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();
+if(ctx.state==='suspended')ctx.resume();if(musikJalan)return;musikJalan=true;mainkanNada();
+timerMusik=setInterval(mainkanNada,620);var m=document.getElementById('musik');if(m)m.classList.add('putar');}
+function hentiMusik(){musikJalan=false;clearInterval(timerMusik);var m=document.getElementById('musik');if(m)m.classList.remove('putar');}
+var tamu=new URLSearchParams(location.search).get('to');
+if(tamu){var el=document.getElementById('nama-tamu');if(el)el.textContent=tamu;}
+var pengamat=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('tampil');pengamat.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.muncul').forEach(function(el){pengamat.observe(el);});
+
+document.getElementById('buka').addEventListener('click',function(){
+  document.getElementById('sampul').classList.add('buka');
+  document.body.classList.remove('terkunci');
+  document.getElementById('musik').style.display='grid';
+  mulaiMusik();
+  setTimeout(function(){document.getElementById('sampul').style.display='none';},1050);
+});
+document.getElementById('musik').addEventListener('click',function(){musikJalan?hentiMusik():mulaiMusik();});
+var tujuan=new Date('2027-05-08T11:00:00+07:00').getTime();
+function mundur(){var s=Math.max(0,tujuan-Date.now());
+  document.getElementById('m-hari').textContent=Math.floor(s/86400000);
+  document.getElementById('m-jam').textContent=Math.floor(s%86400000/3600000);
+  document.getElementById('m-menit').textContent=Math.floor(s%3600000/60000);
+  document.getElementById('m-detik').textContent=Math.floor(s%60000/1000);}
+mundur();setInterval(mundur,1000);
+document.getElementById('salin').addEventListener('click',function(){var b=this;
+  if(navigator.clipboard)navigator.clipboard.writeText(document.getElementById('nomor-rek').textContent.replace(/\s/g,''));
+  b.textContent='Tersalin';setTimeout(function(){b.textContent='Salin Nomor';},1800);});
+document.getElementById('form-rsvp').addEventListener('submit',function(ev){ev.preventDefault();
+  var nama=document.getElementById('rsvp-nama').value||tamu||'Tamu';
+  var teks='Halo Dimas dan Tania, saya '+nama+'. Konfirmasi kehadiran: '+document.getElementById('rsvp-hadir').value+'. '+document.getElementById('rsvp-ucapan').value;
+  window.open('https://wa.me/6281515682636?text='+encodeURIComponent(teks),'_blank');});
+</script>
+</body>
+</html>
