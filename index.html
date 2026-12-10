@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0A0B" />
+    <title>Satset Jualan, Rapiin Proses dan Asisten WhatsApp untuk UMKM</title>
+    <meta
+      name="description"
+      content="Satset Jualan membantu pemilik usaha merapikan proses manual yang makan waktu: rekap pesanan WhatsApp otomatis dan asisten WhatsApp penjawab pertanyaan berulang. Usaha punya kamu, kami yang jualin."
+    />
+    <link rel="icon" type="image/png" href="logo-satsetjualan.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --kertas: #0a0a0b;
+        --panel: #131416;
+        --panel2: #17181b;
+        --tinta: #f4f6f2;
+        --lembut: #9ba3ab;
+        --garis: #232529;
+        --lime: #a3e635;
+        --lime-gelap: #65a30d;
+        --lime-muda: #1e2a11;
+        --oranye: #fb923c;
+        --oranye-muda: #2b1d0e;
+        --wa: #25d366;
+        --wa-gelap: #1da851;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        background: var(--kertas);
+        color: var(--tinta);
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      ::selection { background: var(--lime); color: var(--kertas); }
+      a { color: inherit; text-decoration: none; }
+      .bungkus { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      .latar-titik {
+        background-image: radial-gradient(rgba(255,255,255,0.055) 1px, transparent 1.4px);
+        background-size: 22px 22px;
+      }
+
+      /* Navbar pil melayang */
+      nav {
+        position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+        z-index: 50; width: min(1040px, calc(100% - 24px));
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        background: rgba(19,20,22,0.88); backdrop-filter: blur(10px);
+        border: 1px solid var(--garis); border-radius: 999px;
+        padding: 8px 10px 8px 16px;
+        box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+      }
+      .merek { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.01em; }
+      .merek img { width: 30px; height: 30px; border-radius: 8px; }
+      .tautan-nav { display: flex; gap: 4px; align-items: center; }
+      .tautan-nav a { padding: 8px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--lembut); transition: color .2s, background .2s; }
+      .tautan-nav a:hover { color: var(--tinta); background: var(--panel2); }
+      @media (max-width: 640px) { .tautan-nav a.sembunyi { display: none; } }
+
+      /* Tombol terasa 3D */
+      .tombol {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-weight: 700; font-size: 15px; border-radius: 999px;
+        padding: 12px 22px; border: 1px solid transparent; cursor: pointer;
+        transition: transform .12s ease, box-shadow .12s ease, background .2s;
+        box-shadow: 0 3px 0 rgba(0,0,0,0.55);
+        white-space: nowrap;
+      }
+      .tombol:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,0.55); }
+      .tombol-wa { background: var(--wa); color: #062b16; box-shadow: 0 3px 0 var(--wa-gelap); }
+      .tombol-wa:hover { background: #2ee06f; }
+      .tombol-wa:active { box-shadow: 0 1px 0 var(--wa-gelap); }
+      .tombol-lime { background: var(--lime); color: #16240a; box-shadow: 0 3px 0 var(--lime-gelap); }
+      .tombol-lime:hover { background: #b4ef4d; }
+      .tombol-lime:active { box-shadow: 0 1px 0 var(--lime-gelap); }
+      .tombol-garis { background: var(--panel); color: var(--tinta); border-color: var(--garis); }
+      .tombol-garis:hover { background: var(--panel2); }
+      .tombol-kecil { padding: 9px 16px; font-size: 14px; }
+
+      section { padding: 84px 0; }
+      .label-bagian {
+        display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--lime);
+        background: var(--lime-muda); border: 1px solid #2c3d18;
+        padding: 5px 12px; border-radius: 999px; margin-bottom: 18px;
+      }
+      h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800; }
+      h2 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; }
+      h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+      .sorot { color: var(--lime); }
+      .sorot-oranye { color: var(--oranye); }
+      .teks-lembut { color: var(--lembut); }
+
+      /* Hero */
+      .hero { padding: 150px 0 70px; position: relative; }
+      .hero .bungkus { position: relative; }
+      .hero p.pembuka { font-size: clamp(16px, 2.4vw, 19px); color: var(--lembut); max-width: 640px; margin-top: 20px; }
+      .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+      .hero-catatan { margin-top: 16px; font-size: 13.5px; color: var(--lembut); }
+      .angka-baris { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 48px; }
+      .angka-kartu {
+        background: var(--panel); border: 1px solid var(--garis); border-radius: 18px;
+        padding: 18px 22px; min-width: 150px; flex: 1;
+      }
+      .angka-kartu .nilai { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+      .angka-kartu .ket { font-size: 13px; color: var(--lembut); margin-top: 4px; }
+
+      /* Kartu umum */
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 36px; }
+      @media (max-width: 820px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+      .kartu {
+        background: var(--panel); border: 1px solid var(--garis); border-radius: 20px;
+        padding: 26px; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+        transition: transform .25s ease, border-color .25s ease;
+      }
+      .kartu:hover { transform: translateY(-3px); border-color: #2f3238; }
+      .kartu .ikon {
+        width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+        background: var(--oranye-muda); color: var(--oranye); margin-bottom: 16px;
+      }
+      .kartu .ikon.lime { background: var(--lime-muda); color: var(--lime); }
+      .kartu p { color: var(--lembut); font-size: 15px; margin-top: 8px; }
+
+      /* Demo rekap */
+      .demo-panel {
+        background: var(--panel); border: 1px solid var(--garis); border-radius: 24px;
+        padding: 26px; margin-top: 36px; box-shadow: 0 20px 44px rgba(0,0,0,0.45);
+      }
+      .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      @media (max-width: 820px) { .demo-grid { grid-template-columns: 1fr; } }
+      .demo-judul { font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lembut); margin-bottom: 14px; }
+      .gelembung {
+        background: var(--panel2); border: 1px solid var(--garis);
+        border-radius: 16px 16px 16px 4px; padding: 12px 16px; margin-bottom: 10px;
+        font-size: 14.5px; max-width: 92%;
+      }
+      .gelembung .nama { font-size: 12px; font-weight: 700; color: var(--oranye); margin-bottom: 2px; }
+      table.rekap { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+      table.rekap th {
+        text-align: left; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+        color: var(--lembut); padding: 8px 10px; border-bottom: 1px solid var(--garis);
+      }
+      table.rekap td { padding: 10px; border-bottom: 1px solid var(--garis); }
+      table.rekap tr.baris-rekap { opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; }
+      table.rekap tr.baris-rekap.muncul { opacity: 1; transform: translateY(0); }
+      table.rekap tr.total td { font-weight: 800; border-bottom: none; color: var(--lime); }
+      .demo-kosong { color: var(--lembut); font-size: 14.5px; padding: 18px 10px; }
+      .demo-aksi { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 22px; }
+      .demo-status { font-size: 14px; color: var(--lembut); }
+
+      /* Paket */
+      .paket-kartu { position: relative; display: flex; flex-direction: column; }
+      .paket-kartu.unggulan { border-color: #3a4d1e; background: linear-gradient(180deg, #161b10, var(--panel) 55%); }
+      .lencana {
+        position: absolute; top: -13px; right: 22px;
+        background: var(--oranye); color: #2b1503; font-size: 12px; font-weight: 800;
+        padding: 5px 12px; border-radius: 999px; box-shadow: 0 3px 0 rgba(0,0,0,0.45);
+      }
+      .harga { font-size: clamp(34px, 5vw, 44px); font-weight: 800; letter-spacing: -0.02em; margin: 14px 0 2px; }
+      .harga small { font-size: 14px; font-weight: 600; color: var(--lembut); letter-spacing: 0; }
+      .dp { font-size: 14px; color: var(--lembut); }
+      .daftar-cek { list-style: none; margin: 20px 0 26px; display: grid; gap: 11px; font-size: 15px; }
+      .daftar-cek li { display: flex; gap: 10px; align-items: flex-start; }
+      .daftar-cek svg { flex: none; margin-top: 3px; color: var(--lime); }
+      .paket-kartu .tombol { margin-top: auto; justify-content: center; }
+
+      /* Ketentuan */
+      .ketentuan-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 28px; margin-top: 32px; }
+      @media (max-width: 820px) { .ketentuan-grid { grid-template-columns: 1fr; } }
+      .ketentuan-item { border-top: 1px solid var(--garis); padding-top: 16px; }
+      .ketentuan-item p { color: var(--lembut); font-size: 14.5px; margin-top: 6px; }
+
+      /* FAQ */
+      .faq-item { border: 1px solid var(--garis); border-radius: 16px; background: var(--panel); margin-bottom: 12px; overflow: hidden; }
+      .faq-tanya {
+        width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+        color: var(--tinta); font-family: inherit; font-size: 16px; font-weight: 700;
+        padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      }
+      .faq-tanya .panah { flex: none; transition: transform .3s ease; color: var(--lime); }
+      .faq-item.buka .panah { transform: rotate(180deg); }
+      .faq-jawab { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+      .faq-jawab p { padding: 0 22px 20px; color: var(--lembut); font-size: 15px; }
+
+      /* CTA akhir dan footer */
+      .cta-akhir {
+        background: var(--panel); border: 1px solid var(--garis); border-radius: 28px;
+        padding: clamp(30px, 6vw, 56px); text-align: center;
+        box-shadow: 0 20px 44px rgba(0,0,0,0.45);
+      }
+      footer { border-top: 1px solid var(--garis); padding: 44px 0 110px; }
+      .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; }
+      .footer-tautan { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+      .footer-tautan a { color: var(--lembut); transition: color .2s; }
+      .footer-tautan a:hover { color: var(--lime); }
+      .footer-judul { font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+
+      /* Tombol WA melayang di HP */
+      .wa-melayang {
+        position: fixed; right: 16px; bottom: 16px; z-index: 60; display: none;
+      }
+      @media (max-width: 640px) { .wa-melayang { display: inline-flex; } }
+
+      /* Animasi muncul */
+      .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(0.22,0.9,0.3,1); }
+      .reveal.tampil { opacity: 1; transform: translateY(0); }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal { opacity: 1; transform: none; transition: none; }
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a class="merek" href="#">
+        <img src="logo-satsetjualan.png" alt="Logo Satset Jualan" />
+        Satset&nbsp;Jualan
+      </a>
+      <div class="tautan-nav">
+        <a class="sembunyi" href="#cara-kerja">Cara Kerja</a>
+        <a class="sembunyi" href="#paket">Paket</a>
+        <a class="sembunyi" href="#faq">FAQ</a>
+        <a class="tombol tombol-wa tombol-kecil" href="https://wa.me/6281515682636?text=Halo%20Satset%20Jualan%2C%20saya%20mau%20tanya%20soal%20rapiin%20proses%20usaha%20saya" target="_blank" rel="noopener">
+          Chat WhatsApp
+        </a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero latar-titik">
+      <div class="bungkus">
+        <span class="label-bagian">Usaha punya kamu, kami yang jualin</span>
+        <h1>Pesanan masuk lewat WhatsApp, <span class="sorot">rekapnya masih manual</span> sampai malam?</h1>
+        <p class="pembuka">
+          Kami bantu pemilik usaha merapikan proses yang selama ini manual dan makan waktu, memakai automation dan AI.
+          Yang kami jual bukan aplikasi, tapi hasil: pekerjaan berulang yang tadinya dikerjakan tangan jadi berjalan sendiri,
+          dan kamu bisa fokus jualan.
+        </p>
+        <div class="hero-cta">
+          <a class="tombol tombol-wa" href="https://wa.me/6281515682636?text=Halo%20Satset%20Jualan%2C%20pesanan%20di%20usaha%20saya%20masih%20saya%20rekap%20manual.%20Boleh%20dibantu%3F" target="_blank" rel="noopener">
+            Ceritakan Masalahmu
+          </a>
+          <a class="tombol tombol-garis" href="#demo">Lihat Contoh Rekap Otomatis</a>
+        </div>
+        <p class="hero-catatan">Tanpa komitmen. Ceritakan dulu alur usahamu, kami dengarkan, baru kami usulkan yang masuk akal.</p>
+
+        <div class="angka-baris">
+          <div class="angka-kartu reveal">
+            <div class="nilai">2</div>
+            <div class="ket">paket yang sedang dibuka, ruang lingkup jelas sejak awal</div>
+          </div>
+          <div class="angka-kartu reveal">
+            <div class="nilai">50%</div>
+            <div class="ket">DP di depan, pelunasan saat serah terima</div>
+          </div>
+          <div class="angka-kartu reveal">
+            <div class="nilai">2 minggu</div>
+            <div class="ket">aftersales setelah serah terima, dibantu sampai beres</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MASALAH -->
+    <section id="masalah" style="padding-top: 30px;">
+      <div class="bungkus">
+        <span class="label-bagian reveal">Kedengarannya familiar?</span>
+        <h2 class="reveal">Tiga hal yang paling sering bikin pemilik usaha <span class="sorot-oranye">kehabisan waktu</span></h2>
+        <div class="grid-3">
+          <div class="kartu reveal">
+            <div class="ikon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Pesanan tercecer di chat</h3>
+            <p>Order masuk dari WhatsApp, dicatat ulang ke buku atau spreadsheet satu satu. Sekali kelewat, pelanggan kecewa dan kamu yang repot sendiri.</p>
+          </div>
+          <div class="kartu reveal">
+            <div class="ikon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Pertanyaan yang itu itu saja</h3>
+            <p>Harga berapa, jam buka, cara pesan, ongkir ke sini berapa. Dijawab manual puluhan kali sehari, padahal jawabannya tidak pernah berubah.</p>
+          </div>
+          <div class="kartu reveal">
+            <div class="ikon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3>Laporan dibuat dari nol</h3>
+            <p>Rekap harian dan laporan akhir bulan disusun manual dari catatan yang berserakan. Makan waktu, dan rawan salah hitung di tengah jalan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO -->
+    <section id="demo" style="padding-top: 10px;">
+      <div class="bungkus">
+        <span class="label-bagian reveal">Contoh nyata</span>
+        <h2 class="reveal">Dari chat berantakan jadi <span class="sorot">rekap rapi</span>, tanpa dicatat ulang</h2>
+        <p class="teks-lembut reveal" style="max-width: 640px; margin-top: 14px;">
+          Ini gambaran sederhananya. Pesanan yang masuk lewat chat dikumpulkan dan disusun jadi tabel rekap yang siap dicek,
+          lengkap dengan totalnya. Tekan tombolnya dan lihat sendiri.
+        </p>
+
+        <div class="demo-panel reveal">
+          <div class="demo-grid">
+            <div>
+              <div class="demo-judul">Pesanan masuk di WhatsApp</div>
+              <div class="gelembung"><div class="nama">Bu Rina</div>Kak pesan risol mayo 20 pcs buat besok pagi ya, ambil sendiri</div>
+              <div class="gelembung"><div class="nama">Pak Dedi</div>Snack box 15 kotak buat rapat jam 10, kirim ke kantor</div>
+              <div class="gelembung"><div class="nama">Mbak Sari</div>Risol mayo 10 pcs sama brulee 5 cup, buat sore ini bisa?</div>
+            </div>
+            <div>
+              <div class="demo-judul">Rekap otomatis</div>
+              <table class="rekap" aria-label="Contoh tabel rekap pesanan otomatis">
+                <thead>
+                  <tr><th>Pelanggan</th><th>Pesanan</th><th>Jumlah</th><th>Status</th></tr>
+                </thead>
+                <tbody id="isi-rekap">
+                  <tr id="baris-kosong"><td colspan="4" class="demo-kosong">Belum ada rekap. Tekan tombol di bawah untuk menjalankannya.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="demo-aksi">
+            <button class="tombol tombol-lime" id="tombol-rekap" type="button">Jalankan Rekap Otomatis</button>
+            <span class="demo-status" id="status-rekap">Contoh data, bukan pesanan sungguhan.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARA KERJA -->
+    <section id="cara-kerja" style="padding-top: 10px;">
+      <div class="bungkus">
+        <span class="label-bagian reveal">Cara kerja</span>
+        <h2 class="reveal">Tiga langkah, <span class="sorot">tanpa ribet</span> di pihakmu</h2>
+        <div class="grid-3">
+          <div class="kartu reveal">
+            <div class="ikon lime">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <h3>1. Ceritakan alur usahamu</h3>
+            <p>Kita ngobrol dulu lewat WhatsApp. Kamu ceritakan pekerjaan manual yang paling makan waktu, kami dengarkan dan petakan mana yang paling layak diotomatiskan.</p>
+          </div>
+          <div class="kartu reveal">
+            <div class="ikon lime">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>2. Kami bangun otomatisasinya</h3>
+            <p>Setelah DP masuk dan bahan dari kamu lengkap, kami kerjakan satu alur yang disepakati. Ruang lingkup terkunci sejak awal, jadi tidak ada kejutan di tengah jalan.</p>
+          </div>
+          <div class="kartu reveal">
+            <div class="ikon lime">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h3>3. Serah terima dan didampingi</h3>
+            <p>Kamu terima hasil yang berjalan plus panduan pakai singkat. Selama 2 minggu aftersales, pertanyaan setup dan kendala pemakaian kami bantu sampai beres.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAKET -->
+    <section id="paket" style="padding-top: 10px;">
+      <div class="bungkus">
+        <span class="label-bagian reveal">Paket yang dibuka</span>
+        <h2 class="reveal">Dua paket, <span class="sorot">harga dan isi jelas</span> dari awal</h2>
+        <div class="grid-2">
+          <div class="kartu paket-kartu reveal">
+            <h3>Paket Rapiin Proses</h3>
+            <p>Otomatisasi satu alur kerja bisnis. Contohnya rekap pesanan, input data berulang, pengingat follow up, atau laporan harian yang selama ini dikerjakan manual.</p>
+            <div class="harga">Rp2.500.000 <small>sekali bayar</small></div>
+            <div class="dp">DP 50% di depan, Rp1.250.000. Pelunasan saat serah terima.</div>
+            <ul class="daftar-cek">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Satu alur kerja berjalan otomatis</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Panduan pakai singkat</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Sesi serah terima tertulis</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Aftersales 2 minggu setelah serah terima</li>
+            </ul>
+            <p style="margin-bottom: 20px;">Cocok untuk pemilik usaha yang setiap hari mengulang pekerjaan yang sama di spreadsheet, chat, atau catatan manual.</p>
+            <a class="tombol tombol-wa" href="https://wa.me/6281515682636?text=Halo%20Satset%20Jualan%2C%20saya%20tertarik%20Paket%20Rapiin%20Proses.%20Boleh%20cerita%20dulu%20soal%20alur%20usaha%20saya%3F" target="_blank" rel="noopener">Tanya Paket Rapiin Proses</a>
+          </div>
+
+          <div class="kartu paket-kartu unggulan reveal">
+            <span class="lencana">Buat chat yang ramai</span>
+            <h3>Paket Asisten WhatsApp</h3>
+            <p>Chatbot WhatsApp plus daftar tanya jawab, supaya pertanyaan yang itu itu saja seperti harga, jam buka, cara pesan, dan ongkir bisa dijawab otomatis tanpa menunggu admin.</p>
+            <div class="harga">Rp3.500.000 <small>sekali bayar</small></div>
+            <div class="dp">DP 50% di depan, Rp1.750.000. Pelunasan saat serah terima.</div>
+            <ul class="daftar-cek">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Asisten WhatsApp aktif dan siap dipakai</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Daftar FAQ awal sesuai usahamu</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Panduan mengubah jawaban sendiri</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Aftersales 2 minggu setelah serah terima</li>
+            </ul>
+            <p style="margin-bottom: 20px;">Cocok untuk usaha yang chat-nya ramai oleh pertanyaan berulang dan admin sering kewalahan membalas satu satu.</p>
+            <a class="tombol tombol-wa" href="https://wa.me/6281515682636?text=Halo%20Satset%20Jualan%2C%20saya%20tertarik%20Paket%20Asisten%20WhatsApp.%20Chat%20usaha%20saya%20ramai%20pertanyaan%20berulang." target="_blank" rel="noopener">Tanya Paket Asisten WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KETENTUAN -->
+    <section id="ketentuan" style="padding-top: 10px;">
+      <div class="bungkus">
+        <span class="label-bagian reveal">Ketentuan ringkas</span>
+        <h2 class="reveal">Semua batas ditulis <span class="sorot">sebelum pekerjaan dimulai</span></h2>
+        <div class="ketentuan-grid">
+          <div class="ketentuan-item reveal">
+            <h3>Ruang lingkup terkunci</h3>
+            <p>Paket Rapiin Proses mencakup satu alur kerja, Paket Asisten WhatsApp mencakup FAQ awal. Permintaan di luar itu dicatat sebagai pekerjaan baru dengan penawaran terpisah, disepakati dulu sebelum dikerjakan.</p>
+          </div>
+          <div class="ketentuan-item reveal">
+            <h3>Revisi 2 putaran</h3>
+            <p>Termasuk 2 putaran revisi dalam ruang lingkup yang sama, berupa perbaikan atau penyesuaian kecil atas hasil yang sudah sesuai kesepakatan awal. Fitur baru atau perubahan arah bukan revisi.</p>
+          </div>
+          <div class="ketentuan-item reveal">
+            <h3>Pembayaran dan timeline</h3>
+            <p>DP 50% di depan, pekerjaan mulai setelah DP masuk dan bahan dari kamu lengkap. Keterlambatan bahan atau konfirmasi menggeser jadwal selesai sebesar keterlambatannya.</p>
+          </div>
+          <div class="ketentuan-item reveal">
+            <h3>Aftersales 2 minggu</h3>
+            <p>Selama 2 minggu setelah serah terima, pertanyaan setup dan kendala pemakaian dibantu sampai beres. Kesalahan pengerjaan dari pihak kami diperbaiki tanpa biaya selama masa ini.</p>
+          </div>
+          <div class="ketentuan-item reveal">
+            <h3>Kesalahan kami vs kebutuhan baru</h3>
+            <p>Hasil yang tidak sesuai kesepakatan awal adalah tanggung jawab kami. Penyesuaian karena perubahan kebutuhanmu, perubahan kebijakan platform seperti WhatsApp atau Instagram, atau layanan pihak ketiga, adalah pekerjaan tambahan dengan penawaran terpisah.</p>
+          </div>
+          <div class="ketentuan-item reveal">
+            <h3>Satu penanggung jawab</h3>
+            <p>Kamu menunjuk satu penanggung jawab keputusan agar konfirmasi tidak bercabang. Pekerjaan yang dimulai dianggap sebagai persetujuan atas ketentuan ini.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="padding-top: 10px;">
+      <div class="bungkus" style="max-width: 820px;">
+        <span class="label-bagian reveal">Sering ditanyakan</span>
+        <h2 class="reveal" style="margin-bottom: 32px;">Pertanyaan yang <span class="sorot">paling sering masuk</span></h2>
+
+        <div class="faq-item reveal">
+          <button class="faq-tanya" type="button">Saya tidak paham teknologi, bisa tetap pakai?
+            <svg class="panah" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-jawab"><p>Bisa. Kamu cukup ceritakan alur usahamu seperti biasa, urusan teknisnya kami yang pegang. Hasilnya disertai panduan pakai singkat, dan selama masa aftersales kamu bisa bertanya kapan pun ada yang membingungkan.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-tanya" type="button">Bedanya dua paket itu apa?
+            <svg class="panah" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-jawab"><p>Paket Rapiin Proses mengotomatiskan satu pekerjaan manual di belakang layar, misalnya rekap pesanan atau laporan harian. Paket Asisten WhatsApp menjawab pertanyaan pelanggan yang berulang secara otomatis di chat. Kalau bingung mana yang cocok, ceritakan dulu masalahmu, kami bantu pilihkan yang paling berdampak.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-tanya" type="button">Bayarnya bagaimana?
+            <svg class="panah" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-jawab"><p>DP 50% di depan untuk memulai pekerjaan, sisanya dilunasi saat serah terima. Paket Rapiin Proses DP-nya Rp1.250.000, Paket Asisten WhatsApp DP-nya Rp1.750.000. Tidak ada biaya tersembunyi di luar yang tertulis di halaman ini.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-tanya" type="button">Kalau di tengah jalan saya mau tambah fitur?
+            <svg class="panah" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-jawab"><p>Boleh, dan itu hal yang wajar. Permintaan di luar ruang lingkup awal kami catat sebagai pekerjaan baru dengan penawaran terpisah, kamu setujui dulu harganya sebelum kami kerjakan. Yang termasuk revisi gratis adalah penyesuaian kecil dalam ruang lingkup yang sama, sebanyak 2 putaran.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-tanya" type="button">Setelah serah terima, kalau ada kendala bagaimana?
+            <svg class="panah" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-jawab"><p>Selama 2 minggu aftersales, pertanyaan setup dan kendala pemakaian kami jawab dan bantu sampai beres di hari yang sama. Kalau kendalanya karena kesalahan pengerjaan kami, perbaikannya tanpa biaya.</p></div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-tanya" type="button">Boleh lihat contohnya dulu sebelum memutuskan?
+            <svg class="panah" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-jawab"><p>Boleh banget. Chat kami di WhatsApp, kami kirimkan contoh demo singkat supaya kamu bisa lihat sendiri bedanya proses manual dan proses otomatis, tanpa komitmen apa pun.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA AKHIR -->
+    <section style="padding-top: 10px;">
+      <div class="bungkus">
+        <div class="cta-akhir reveal">
+          <h2>Usaha punya kamu, <span class="sorot">kami yang jualin</span></h2>
+          <p class="teks-lembut" style="max-width: 560px; margin: 16px auto 28px;">
+            Ceritakan pekerjaan manual yang paling menyita waktumu hari ini. Kami dengarkan dulu,
+            lalu kami usulkan langkah paling masuk akal untuk usahamu.
+          </p>
+          <a class="tombol tombol-wa" href="https://wa.me/6281515682636?text=Halo%20Satset%20Jualan%2C%20saya%20mau%20cerita%20soal%20proses%20manual%20di%20usaha%20saya" target="_blank" rel="noopener">
+            Mulai Ngobrol di WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="bungkus">
+        <div class="footer-grid">
+          <div style="max-width: 320px;">
+            <a class="merek" href="#">
+              <img src="logo-satsetjualan.png" alt="Logo Satset Jualan" />
+              Satset&nbsp;Jualan
+            </a>
+            <p class="teks-lembut" style="font-size: 14.5px; margin-top: 14px;">
+              Membantu pemilik usaha merapikan proses manual memakai automation dan AI, supaya waktu kembali ke hal yang menghasilkan.
+            </p>
+          </div>
+          <div class="footer-tautan">
+            <div class="footer-judul">Jelajahi</div>
+            <a href="#cara-kerja">Cara Kerja</a>
+            <a href="#paket">Paket dan Harga</a>
+            <a href="#ketentuan">Ketentuan</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div class="footer-tautan">
+            <div class="footer-judul">Terhubung</div>
+            <a href="https://wa.me/6281515682636" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://www.instagram.com/satsetjualan/" target="_blank" rel="noopener">Instagram @satsetjualan</a>
+            <a href="https://www.threads.com/@satsetjualan" target="_blank" rel="noopener">Threads @satsetjualan</a>
+            <a href="https://lynk.id/billywindrawan" target="_blank" rel="noopener">Katalog Produk Digital</a>
+          </div>
+        </div>
+        <p class="teks-lembut" style="font-size: 13px; margin-top: 36px;">
+          Satset Jualan, satsetjualan.my.id. Harga dan ketentuan di halaman ini berlaku untuk ruang lingkup yang tertulis.
+        </p>
+      </div>
+    </footer>
+
+    <a class="tombol tombol-wa wa-melayang" href="https://wa.me/6281515682636?text=Halo%20Satset%20Jualan%2C%20saya%20mau%20tanya%20soal%20rapiin%20proses%20usaha%20saya" target="_blank" rel="noopener">
+      Chat WhatsApp
+    </a>
+
+    <script>
+      // Animasi muncul saat bagian masuk layar
+      var pengamat = new IntersectionObserver(function (entri) {
+        entri.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('tampil');
+            pengamat.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(function (el) { pengamat.observe(el); });
+
+      // Demo rekap otomatis
+      var dataRekap = [
+        ['Bu Rina', 'Risol mayo', '20 pcs', 'Besok pagi, ambil sendiri'],
+        ['Pak Dedi', 'Snack box', '15 kotak', 'Hari ini 10.00, kirim'],
+        ['Mbak Sari', 'Risol mayo + brulee', '10 pcs + 5 cup', 'Sore ini']
+      ];
+      var tombolRekap = document.getElementById('tombol-rekap');
+      var isiRekap = document.getElementById('isi-rekap');
+      var statusRekap = document.getElementById('status-rekap');
+      var sedangJalan = false;
+
+      tombolRekap.addEventListener('click', function () {
+        if (sedangJalan) return;
+        sedangJalan = true;
+        isiRekap.innerHTML = '';
+        statusRekap.textContent = 'Membaca pesanan dari chat...';
+        tombolRekap.textContent = 'Sedang Merekap...';
+
+        dataRekap.forEach(function (baris, i) {
+          setTimeout(function () {
+            var tr = document.createElement('tr');
+            tr.className = 'baris-rekap';
+            baris.forEach(function (sel) {
+              var td = document.createElement('td');
+              td.textContent = sel;
+              tr.appendChild(td);
+            });
+            isiRekap.appendChild(tr);
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () { tr.classList.add('muncul'); });
+            });
+          }, 450 * (i + 1));
+        });
+
+        setTimeout(function () {
+          var trTotal = document.createElement('tr');
+          trTotal.className = 'baris-rekap total';
+          trTotal.innerHTML = '<td colspan="2">Total pesanan tercatat</td><td>3 pesanan</td><td>Siap diproduksi</td>';
+          isiRekap.appendChild(trTotal);
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () { trTotal.classList.add('muncul'); });
+          });
+          statusRekap.textContent = 'Selesai. Tiga pesanan tercatat rapi, tanpa dicatat ulang satu satu.';
+          tombolRekap.textContent = 'Jalankan Lagi';
+          sedangJalan = false;
+        }, 450 * (dataRekap.length + 1));
+      });
+
+      // FAQ akordeon
+      document.querySelectorAll('.faq-item').forEach(function (item) {
+        var tanya = item.querySelector('.faq-tanya');
+        var jawab = item.querySelector('.faq-jawab');
+        tanya.addEventListener('click', function () {
+          var sedangBuka = item.classList.contains('buka');
+          document.querySelectorAll('.faq-item.buka').forEach(function (lain) {
+            lain.classList.remove('buka');
+            lain.querySelector('.faq-jawab').style.maxHeight = '0px';
+          });
+          if (!sedangBuka) {
+            item.classList.add('buka');
+            jawab.style.maxHeight = jawab.scrollHeight + 'px';
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
