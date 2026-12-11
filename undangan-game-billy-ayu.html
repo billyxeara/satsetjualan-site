@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>The Wedding Of, Billy dan Ayu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{font-family:'Poppins',sans-serif;background:#fff;color:#333;overflow-x:hidden}
+#ruang{height:700vh}
+#panggung{position:fixed;inset:0;overflow:hidden;background:linear-gradient(180deg,#f9c784 0%,#f7b267 34%,#e88ca0 62%,#c98ba6 78%)}
+.lapis{position:absolute;left:0;bottom:0;height:100%;will-change:transform}
+#matahari{position:absolute;top:12%;left:16%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#fff3d6,#ffd98a 60%,rgba(255,217,138,0) 72%)}
+.awan{position:absolute;background:rgba(255,235,240,.85);border-radius:99px;filter:blur(1px)}
+#gunung{width:340vw}
+#tanah{width:340vw}
+.judul-dunia{position:absolute;top:9%;left:50%;transform:translateX(-50%);text-align:center;color:#fff;z-index:5;pointer-events:none;width:100%}
+.judul-dunia .mata{letter-spacing:.42em;font-size:12px;font-weight:600;text-shadow:0 1px 8px rgba(90,40,60,.35)}
+.judul-dunia h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,17vw,120px);line-height:.95;letter-spacing:.03em;-webkit-text-stroke:2px rgba(40,20,30,.75);text-shadow:0 4px 0 rgba(40,20,30,.25)}
+.judul-dunia .tanggal{letter-spacing:.5em;font-weight:600;font-size:14px;text-shadow:0 1px 8px rgba(90,40,60,.4)}
+#avatar{position:absolute;bottom:15.5%;left:50%;width:64px;height:96px;margin-left:-32px;z-index:8;transition:transform .25s}
+#avatar .kepala{width:44px;height:44px;border-radius:50%;background:#ffd9b8;margin:0 auto;position:relative;box-shadow:inset 0 -6px 0 rgba(0,0,0,.06)}
+#avatar .kepala:before{content:"";position:absolute;top:-4px;left:2px;right:2px;height:20px;border-radius:99px 99px 40px 40px;background:#3a2a24}
+#avatar.wanita .kepala:before{background:#5a3a2a;height:34px;border-radius:99px 99px 20px 20px}
+#avatar .badan{width:40px;height:42px;margin:-4px auto 0;border-radius:14px 14px 8px 8px;background:#2e3a52;position:relative}
+#avatar.wanita .badan{background:#e8a7b8;width:52px;border-radius:16px 16px 26px 26px}
+#avatar .badan:after{content:"";position:absolute;left:50%;top:4px;width:8px;height:26px;margin-left:-4px;background:#fff;border-radius:4px}
+#avatar.wanita .badan:after{display:none}
+#avatar .kaki{width:34px;height:14px;margin:0 auto;display:flex;justify-content:space-between}
+#avatar .kaki i{width:12px;height:14px;background:#24304a;border-radius:0 0 6px 6px}
+#avatar.jalan{animation:lompat .38s ease-in-out infinite alternate}
+@keyframes lompat{from{margin-bottom:0}to{margin-bottom:9px}}
+.titik{position:absolute;bottom:16%;z-index:6;text-align:center;cursor:pointer;background:none;border:none;font:inherit}
+.titik .gelembung{display:inline-block;background:#fff;color:#333;font-weight:600;font-size:13px;padding:7px 14px;border-radius:99px;box-shadow:0 4px 14px rgba(90,40,60,.25);animation:ambang 1.8s ease-in-out infinite alternate}
+@keyframes ambang{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.titik .ikon{display:block;font-size:64px;line-height:1.15;filter:drop-shadow(0 6px 6px rgba(90,40,60,.3))}
+.dekor{position:absolute;bottom:15%;z-index:4;text-align:center;pointer-events:none}
+.dekor .ikon{display:block;font-size:88px;line-height:1.1;filter:drop-shadow(0 6px 6px rgba(90,40,60,.3))}
+#petunjuk{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:20;background:rgba(40,20,30,.55);color:#fff;font-size:13px;font-weight:500;padding:9px 18px;border-radius:99px;backdrop-filter:blur(4px)}
+#tombol-musik{position:fixed;right:16px;bottom:18px;z-index:30;width:48px;height:48px;border-radius:50%;border:none;background:#fff;box-shadow:0 4px 16px rgba(90,40,60,.3);font-size:20px;cursor:pointer;display:none}
+#sampul{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 24px 9vh;text-align:center}
+#sampul .kepada{color:#fff;text-shadow:0 1px 10px rgba(90,40,60,.5);font-size:14px;margin-bottom:16px}
+#sampul .kepada b{display:block;font-size:19px;margin-top:3px}
+.tombol-buka{background:#35b26f;color:#fff;border:none;font:inherit;font-weight:600;font-size:16px;padding:15px 38px;border-radius:99px;cursor:pointer;box-shadow:0 5px 0 #278a55,0 12px 26px rgba(40,90,60,.35);transition:transform .12s,box-shadow .12s}
+.tombol-buka:active{transform:translateY(3px);box-shadow:0 2px 0 #278a55}
+.modal-latar{position:fixed;inset:0;z-index:60;background:rgba(40,20,30,.45);display:none;align-items:center;justify-content:center;padding:18px}
+.modal-latar.tampil{display:flex}
+.modal{background:#fff;border-radius:22px;max-width:460px;width:100%;max-height:86vh;overflow-y:auto;padding:30px 26px;position:relative;animation:muncul .35s cubic-bezier(.22,.9,.3,1)}
+@keyframes muncul{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+.modal h2{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:.05em;text-align:center}
+.modal .tutup{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:none;background:#e23b3b;color:#fff;font-size:17px;cursor:pointer;line-height:1}
+.modal p{font-size:14.5px;color:#555;text-align:center;margin-top:12px;line-height:1.7}
+.pilihan{display:flex;gap:12px;justify-content:center;margin-top:22px}
+.pilihan button{font:inherit;font-weight:600;color:#fff;border:none;padding:13px 30px;border-radius:99px;cursor:pointer;font-size:15px}
+.galeri{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.galeri div{border-radius:10px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.06em}
+.kartu-bank{background:#fdf6e9;border:1px solid #efe0c2;border-radius:16px;padding:18px;margin-top:14px;text-align:center}
+.kartu-bank b{font-size:17px}
+.kartu-bank .nomor{font-size:19px;font-weight:700;letter-spacing:.06em;margin:6px 0}
+.salin{background:#8a5a2b;color:#fff;border:none;font:inherit;font-weight:600;font-size:13.5px;padding:9px 22px;border-radius:99px;cursor:pointer}
+input,textarea,select{font:inherit;font-size:14.5px;width:100%;padding:12px 14px;border:1.5px solid #f0c9d4;border-radius:12px;margin-top:12px;background:#fff}
+.kirim{background:#35b26f;color:#fff;border:none;font:inherit;font-weight:600;width:100%;padding:14px;border-radius:99px;cursor:pointer;margin-top:16px;font-size:15px}
+.hitung{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.hitung div{background:#fdf0f3;border-radius:14px;padding:12px 0;width:70px;text-align:center}
+.hitung b{display:block;font-family:'Bebas Neue',sans-serif;font-size:32px;color:#c14b6a}
+.hitung span{font-size:11.5px;color:#977}
+#dinding{position:absolute;bottom:24%;z-index:7;width:min(88vw,420px)}
+.ucapan{background:#fff;border-radius:16px;padding:16px 20px;margin-bottom:12px;box-shadow:0 8px 24px rgba(90,40,60,.22)}
+.ucapan b{font-family:'Bebas Neue',sans-serif;letter-spacing:.07em;font-size:19px}
+.ucapan small{display:block;color:#999;font-size:12px;margin:2px 0 6px}
+.ucapan p{font-size:14px;color:#555;line-height:1.6}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:15;text-align:center;font-size:11.5px;color:rgba(255,255,255,.85);padding:6px;text-shadow:0 1px 6px rgba(90,40,60,.5)}
+</style></head>
+<body>
+<div id="ruang"></div>
+<div id="panggung">
+  <div id="matahari"></div>
+  <div class="lapis" id="lapis-langit" style="width:200vw">
+    <div class="awan" style="top:16%;left:8%;width:150px;height:34px"></div>
+    <div class="awan" style="top:26%;left:34%;width:110px;height:26px"></div>
+    <div class="awan" style="top:13%;left:58%;width:170px;height:38px"></div>
+    <div class="awan" style="top:30%;left:82%;width:120px;height:28px"></div>
+  </div>
+  <svg class="lapis" id="gunung" viewBox="0 0 3400 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,720 L260,470 L520,660 L820,420 L1120,650 L1420,450 L1720,660 L2020,430 L2320,650 L2620,460 L2920,660 L3180,480 L3400,640 L3400,1000 L0,1000 Z" fill="#7b6fa6" opacity=".75"/>
+    <path d="M0,800 L340,580 L680,760 L1020,560 L1380,770 L1720,580 L2060,760 L2400,570 L2740,770 L3080,590 L3400,740 L3400,1000 L0,1000 Z" fill="#b07d8a" opacity=".9"/>
+  </svg>
+  <svg class="lapis" id="tanah" viewBox="0 0 3400 1000" preserveAspectRatio="none" aria-hidden="true">
+    <rect x="0" y="845" width="3400" height="42" fill="#a8d93a"/>
+    <rect x="0" y="887" width="3400" height="26" fill="#2e7d5b"/>
+    <rect x="0" y="913" width="3400" height="87" fill="#c96f2e"/>
+    <g fill="#a85b24"><circle cx="180" cy="950" r="13"/><circle cx="640" cy="965" r="17"/><circle cx="1180" cy="948" r="12"/><circle cx="1700" cy="968" r="16"/><circle cx="2240" cy="950" r="13"/><circle cx="2780" cy="966" r="17"/><circle cx="3220" cy="950" r="12"/></g>
+    <g font-size="30"><text x="120" y="852">🌷</text><text x="520" y="852">🌷</text><text x="980" y="852">🌻</text><text x="1500" y="852">🌷</text><text x="2050" y="852">🌻</text><text x="2580" y="852">🌷</text><text x="3100" y="852">🌷</text></g>
+  </svg>
+
+  <div class="judul-dunia">
+    <p class="mata">THE WEDDING OF</p>
+    <h1>BILLY ♥<br/>AYU</h1>
+    <p class="tanggal">14 . 02 . 27</p>
+  </div>
+
+  <div id="dunia" style="position:absolute;inset:0;will-change:transform">
+    <div class="dekor" style="left:6vw"><span class="ikon">🏠</span></div>
+    <button class="titik" style="left:52vw" data-modal="modal-story"><span class="gelembung">Cerita kami ...</span><span class="ikon">🪧</span></button>
+    <div class="dekor" style="left:96vw;bottom:14.2%"><span class="ikon" style="font-size:64px">🌉</span></div>
+    <button class="titik" style="left:138vw" data-modal="modal-rsvp"><span class="gelembung">RSVP</span><span class="ikon">🧑‍💼</span></button>
+    <button class="titik" style="left:180vw" data-modal="modal-hitung"><span class="gelembung">Hitung mundur</span><span class="ikon">🕰️</span></button>
+    <button class="titik" style="left:220vw" data-modal="modal-amplop"><span class="gelembung">Tanda kasih</span><span class="ikon">🎁</span></button>
+    <div class="dekor" style="left:256vw"><span class="ikon" style="font-size:72px">🏰</span></div>
+    <button class="titik" style="left:282vw" data-modal="modal-penutup"><span class="gelembung">Hi! Terima kasih telah hadir</span><span class="ikon">👰🤵</span></button>
+    <div id="dinding" style="left:316vw"></div>
+  </div>
+
+  <div id="avatar" style="display:none"><div class="kepala"></div><div class="badan"></div><div class="kaki"><i></i><i></i></div></div>
+</div>
+
+<div id="sampul">
+  <p class="kepada">Kepada Yth. Bapak/Ibu/Saudara/i<b id="nama-tamu">Tamu Undangan</b></p>
+  <button class="tombol-buka" id="buka">✉️ buka undangan</button>
+</div>
+<div id="petunjuk" style="display:none">Gulir ke bawah untuk berjalan menyusuri undangan</div>
+<button id="tombol-musik" aria-label="Musik">🎵</button>
+<footer>Sampel model Game oleh Satset Jualan, nama dan data contoh</footer>
+
+<div class="modal-latar" id="modal-karakter"><div class="modal">
+  <h2>Pilih Karaktermu</h2>
+  <p>Temani perjalanan menuju hari bahagia Billy dan Ayu.</p>
+  <div class="pilihan">
+    <button style="background:#35b26f" data-karakter="pria">Laki-laki</button>
+    <button style="background:#f28bb4" data-karakter="wanita">Wanita</button>
+  </div>
+</div></div>
+
+<div class="modal-latar" id="modal-story"><div class="modal">
+  <button class="tutup" data-tutup>✕</button>
+  <h2>Story</h2>
+  <p><b>Pertama bertemu.</b> Sebuah obrolan sederhana berubah jadi kebiasaan yang selalu ditunggu setiap hari.</p>
+  <p><b>Tumbuh bersama.</b> Melewati hari sibuk, tawa kecil, dan rencana rencana yang pelan pelan jadi nyata.</p>
+  <p><b>Menuju selamanya.</b> Kini kami siap melangkah ke babak berikutnya, dan kehadiranmu membuatnya lengkap.</p>
+  <h2 style="margin-top:26px;font-size:30px">Moment yang Berharga</h2>
+  <div class="galeri" id="galeri"></div>
+</div></div>
+
+<div class="modal-latar" id="modal-rsvp"><div class="modal">
+  <button class="tutup" data-tutup>✕</button>
+  <h2>Acara dan RSVP</h2>
+  <p id="sapa-tamu">Hi, Tamu Undangan!</p>
+  <p><b>Akad Nikah</b><br/>Sabtu, 14 Februari 2027, pukul 09.00 WIB</p>
+  <p><b>Resepsi</b><br/>Sabtu, 14 Februari 2027, pukul 11.00 sampai 13.00 WIB</p>
+  <p>Gedung Serbaguna, Bandung<br/><a href="https://www.google.com/maps/dir/?api=1&destination=Gedung+Serbaguna+Bandung" target="_blank" rel="noopener" style="color:#2b6cb0;font-weight:600">Buka petunjuk arah di Google Maps</a></p>
+  <input type="text" id="rsvp-nama" placeholder="Nama lengkap" />
+  <select id="rsvp-hadir"><option value="Hadir">Insya Allah hadir</option><option value="Berhalangan">Berhalangan hadir</option></select>
+  <button class="kirim" id="rsvp-kirim">Kirim respon via WhatsApp</button>
+</div></div>
+
+<div class="modal-latar" id="modal-hitung"><div class="modal">
+  <button class="tutup" data-tutup>✕</button>
+  <h2>Hitung Mundur</h2>
+  <p>Menuju Sabtu, 14 Februari 2027</p>
+  <div class="hitung">
+    <div><b id="h-hari">0</b><span>Hari</span></div>
+    <div><b id="h-jam">0</b><span>Jam</span></div>
+    <div><b id="h-menit">0</b><span>Menit</span></div>
+    <div><b id="h-detik">0</b><span>Detik</span></div>
+  </div>
+</div></div>
+
+<div class="modal-latar" id="modal-amplop"><div class="modal">
+  <button class="tutup" data-tutup>✕</button>
+  <h2>Tanda Kasih</h2>
+  <p>Doa restu adalah hadiah terindah. Bila berkenan memberi tanda kasih, kami sediakan amplop digital berikut.</p>
+  <div class="kartu-bank"><b>Bank Contoh</b><p class="nomor">1234 5678 90</p><p style="margin:0 0 10px">a.n. Billy Aprilla Windrawan</p><button class="salin" data-salin="1234567890">Salin nomor</button></div>
+  <div class="kartu-bank"><b>E-Wallet Contoh</b><p class="nomor">0812 3456 7890</p><p style="margin:0 0 10px">a.n. Ayu</p><button class="salin" data-salin="081234567890">Salin nomor</button></div>
+</div></div>
+
+<div class="modal-latar" id="modal-penutup"><div class="modal">
+  <button class="tutup" data-tutup>✕</button>
+  <h2>Terima Kasih</h2>
+  <p>Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+  <p style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:#333;letter-spacing:.05em">Billy dan Ayu</p>
+  <input type="text" id="u-nama" placeholder="Nama lengkap" />
+  <input type="text" id="u-alamat" placeholder="Alamat atau kota" />
+  <textarea id="u-pesan" rows="3" placeholder="Ucapan dan doa"></textarea>
+  <button class="kirim" id="u-kirim">Kirim ucapan</button>
+</div></div>
+
+<script>
+var tamu = new URLSearchParams(location.search).get('to') || 'Tamu Undangan';
+document.getElementById('nama-tamu').textContent = tamu;
+document.getElementById('sapa-tamu').textContent = 'Hi, ' + tamu.split(' ').slice(0,2).join(' ') + '!';
+
+var warnaGaleri = ['#e88ca0','#f7b267','#7b6fa6','#2e7d5b','#c14b6a','#d9a441'];
+document.getElementById('galeri').innerHTML = warnaGaleri.map(function(w,i){
+  return '<div style="background:linear-gradient(150deg,'+w+',#f9c784);height:'+(i%2?150:190)+'px">B ♥ A</div>';
+}).join('');
+
+var ucapan = [
+  {nama:'Keluarga Besar', kota:'Bandung', pesan:'Barakallahu lakuma, semoga sakinah mawaddah warahmah sampai akhir hayat.'},
+  {nama:'Sahabat Dekat', kota:'Cimahi', pesan:'Akhirnya! Lancar sampai hari H, bahagia selalu kalian berdua.'},
+  {nama:'Rekan Kerja', kota:'Jakarta', pesan:'Selamat menempuh hidup baru, semoga dilancarkan segala urusannya.'}
+];
+function gambarUcapan(){
+  document.getElementById('dinding').innerHTML = ucapan.map(function(u){
+    return '<div class="ucapan"><b>'+u.nama+'</b><small>di '+u.kota+'</small><p>"'+u.pesan+'"</p></div>';
+  }).join('');
+}
+gambarUcapan();
+
+var terbuka = false, arahTerakhir = 0, timerJalan;
+function gerak(){
+  var maks = document.documentElement.scrollHeight - innerHeight;
+  var p = maks > 0 ? Math.min(1, scrollY / maks) : 0;
+  document.getElementById('dunia').style.transform = 'translateX(' + (-p * 300) + 'vw)';
+  document.getElementById('gunung').style.transform = 'translateX(' + (-p * 60) + 'vw)';
+  document.getElementById('tanah').style.transform = 'translateX(' + (-p * 120) + 'vw)';
+  document.getElementById('lapis-langit').style.transform = 'translateX(' + (-p * 30) + 'vw)';
+  var avatar = document.getElementById('avatar');
+  if (terbuka) {
+    avatar.classList.add('jalan');
+    if (scrollY > arahTerakhir) avatar.style.transform = 'scaleX(1)';
+    else if (scrollY < arahTerakhir) avatar.style.transform = 'scaleX(-1)';
+    arahTerakhir = scrollY;
+    clearTimeout(timerJalan);
+    timerJalan = setTimeout(function(){ avatar.classList.remove('jalan'); }, 220);
+    if (p > 0.03) document.getElementById('petunjuk').style.display = 'none';
+  }
+}
+addEventListener('scroll', gerak, {passive:true}); gerak();
+
+document.querySelectorAll('[data-modal]').forEach(function(b){
+  b.addEventListener('click', function(){ document.getElementById(b.dataset.modal).classList.add('tampil'); });
+});
+document.querySelectorAll('[data-tutup]').forEach(function(b){
+  b.addEventListener('click', function(){ b.closest('.modal-latar').classList.remove('tampil'); });
+});
+document.querySelectorAll('.modal-latar').forEach(function(m){
+  m.addEventListener('click', function(e){ if (e.target === m) m.classList.remove('tampil'); });
+});
+document.querySelectorAll('[data-salin]').forEach(function(b){
+  b.addEventListener('click', function(){
+    navigator.clipboard && navigator.clipboard.writeText(b.dataset.salin);
+    b.textContent = 'Tersalin'; setTimeout(function(){ b.textContent = 'Salin nomor'; }, 1600);
+  });
+});
+document.getElementById('rsvp-kirim').addEventListener('click', function(){
+  var nama = document.getElementById('rsvp-nama').value || tamu;
+  var hadir = document.getElementById('rsvp-hadir').value;
+  window.open('https://wa.me/6281515682636?text=' + encodeURIComponent('Halo Billy dan Ayu, saya ' + nama + '. Konfirmasi RSVP: ' + hadir + '.'), '_blank');
+});
+document.getElementById('u-kirim').addEventListener('click', function(){
+  var nama = document.getElementById('u-nama').value.trim();
+  var pesan = document.getElementById('u-pesan').value.trim();
+  if (!nama || !pesan) return;
+  ucapan.unshift({nama:nama, kota:document.getElementById('u-alamat').value.trim() || '-', pesan:pesan});
+  gambarUcapan();
+  document.getElementById('modal-penutup').classList.remove('tampil');
+});
+
+var target = new Date('2027-02-14T09:00:00+07:00').getTime();
+setInterval(function(){
+  var sisa = Math.max(0, target - Date.now());
+  document.getElementById('h-hari').textContent = Math.floor(sisa/86400000);
+  document.getElementById('h-jam').textContent = Math.floor(sisa/3600000)%24;
+  document.getElementById('h-menit').textContent = Math.floor(sisa/60000)%60;
+  document.getElementById('h-detik').textContent = Math.floor(sisa/1000)%60;
+}, 1000);
+
+var audioCtx, musikJalan = false, timerMusik;
+function mainMusik(){
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  var nada = [523.25,587.33,659.25,783.99,659.25,587.33,523.25,440];
+  var i = 0;
+  function petik(){
+    if (!musikJalan) return;
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = 'sine'; o.frequency.value = nada[i % nada.length];
+    g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + 1.45);
+    i++; timerMusik = setTimeout(petik, 620);
+  }
+  petik();
+}
+document.getElementById('buka').addEventListener('click', function(){
+  document.getElementById('sampul').style.display = 'none';
+  document.getElementById('modal-karakter').classList.add('tampil');
+});
+document.querySelectorAll('[data-karakter]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var avatar = document.getElementById('avatar');
+    avatar.className = b.dataset.karakter === 'wanita' ? 'wanita' : '';
+    avatar.style.display = 'block';
+    terbuka = true;
+    document.getElementById('modal-karakter').classList.remove('tampil');
+    document.getElementById('petunjuk').style.display = 'block';
+    var tm = document.getElementById('tombol-musik');
+    tm.style.display = 'block'; musikJalan = true; mainMusik();
+  });
+});
+document.getElementById('tombol-musik').addEventListener('click', function(){
+  musikJalan = !musikJalan;
+  this.textContent = musikJalan ? '🎵' : '🔇';
+  if (musikJalan) mainMusik(); else clearTimeout(timerMusik);
+});
+</script>
+</body></html>
