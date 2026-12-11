@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Dashboard Budget Nikah, Raka dan Sinta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f7f4f1;color:#221a1c;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.55}
+.bungkus{max-width:1060px;margin:0 auto;padding:0 20px 70px}
+header{background:#221417;color:#f7f1f0;padding:34px 0 30px;margin-bottom:26px}
+header .bungkus{padding-bottom:0}
+.merek{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#e8a7ae}
+h1{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.sub{color:#c4b3b6;margin-top:6px;font-size:15px}
+.grid{display:grid;gap:16px}
+.kpi{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.kpi{grid-template-columns:1fr 1fr}}
+.kartu{background:#fff;border:1px solid #e9e1de;border-radius:16px;padding:22px}
+.kpi .label{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a7a7e}
+.kpi .nilai{font-size:clamp(21px,3.4vw,29px);font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.kpi .ket{font-size:13px;color:#8a7a7e;margin-top:4px}
+h2{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.judul-bagian{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:34px 0 14px;flex-wrap:wrap}
+.lembut{color:#8a7a7e;font-size:13.5px}
+.bar{height:10px;background:#f1e6e4;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:#8a2432;border-radius:99px;transition:width .7s cubic-bezier(.22,.9,.3,1)}
+.kat{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid #f0e7e4}
+.kat:last-child{border-bottom:none}
+@media(max-width:700px){.kat{grid-template-columns:1fr 1fr}.kat .bar-wrap{grid-column:1/-1}}
+.kat b{font-size:15px}
+.kat .angka{text-align:right;font-size:14px}
+.kat .angka span{display:block;color:#8a7a7e;font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#8a7a7e;padding:10px 8px;border-bottom:2px solid #221417}
+td{padding:12px 8px;border-bottom:1px solid #f0e7e4;vertical-align:top}
+.pil{display:inline-block;font-size:12px;font-weight:700;padding:3px 11px;border-radius:99px}
+.pil.lunas{background:#e4f3e8;color:#1f7a4d}
+.pil.dp{background:#fdf0d9;color:#96660f}
+.pil.belum{background:#f9e2e5;color:#8a2432}
+.geser-tabel{overflow-x:auto}
+.cek{display:grid;gap:0}
+.cek label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f0e7e4;cursor:pointer;font-size:14.5px}
+.cek label:last-child{border-bottom:none}
+.cek input{width:19px;height:19px;margin-top:2px;accent-color:#8a2432;flex:none}
+.cek .selesai{color:#a99a9e;text-decoration:line-through}
+.cek .fase{margin-left:auto;font-size:12px;font-weight:700;color:#8a2432;background:#f7ecec;padding:3px 10px;border-radius:99px;flex:none}
+.duo{grid-template-columns:1.25fr .75fr}
+@media(max-width:860px){.duo{grid-template-columns:1fr}}
+input[type=number],input[type=text],select{font:inherit;font-size:14.5px;padding:10px 13px;border:1px solid #e0d2ce;border-radius:10px;background:#fff;color:#221a1c;width:100%}
+.form-kecil{display:grid;gap:10px;margin-top:14px}
+.tombol{display:inline-flex;justify-content:center;font-weight:700;font-size:14.5px;border-radius:999px;padding:12px 24px;background:#8a2432;color:#fff;border:none;cursor:pointer;box-shadow:0 3px 0 #6e1b27;transition:transform .12s,box-shadow .12s}
+.tombol:active{transform:translateY(2px);box-shadow:0 1px 0 #6e1b27}
+.tombol.terang{background:#fff;color:#221a1c;border:1.5px solid #e0d2ce;box-shadow:none}
+.hasil-kalk{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+footer{margin-top:44px;font-size:13px;color:#8a7a7e;text-align:center}
+</style></head>
+<body>
+<header><div class="bungkus">
+  <p class="merek">Satset Jualan, Dashboard Budget Nikah</p>
+  <h1>Raka &amp; Sinta</h1>
+  <p class="sub">Sabtu, 13 Februari 2027 &middot; Bandung &middot; <span id="sisa-hari">menghitung hari</span></p>
+</div></header>
+<div class="bungkus">
+
+  <div class="grid kpi">
+    <div class="kartu"><p class="label">Total Budget</p><p class="nilai" id="kpi-total">Rp0</p><p class="ket">rencana keseluruhan</p></div>
+    <div class="kartu"><p class="label">Sudah Terbayar</p><p class="nilai" id="kpi-terbayar">Rp0</p><p class="ket" id="kpi-persen">0% dari total</p></div>
+    <div class="kartu"><p class="label">Sisa yang Harus Disiapkan</p><p class="nilai" id="kpi-sisa">Rp0</p><p class="ket">belum termasuk amplop masuk</p></div>
+    <div class="kartu"><p class="label">Target Nabung per Bulan</p><p class="nilai" id="kpi-nabung">Rp0</p><p class="ket" id="kpi-bulan">dihitung dari sisa waktu</p></div>
+  </div>
+
+  <div class="judul-bagian"><h2>Budget per Kategori</h2><span class="lembut">Klik angka terbayar untuk mengubah, tersimpan otomatis di perangkat ini</span></div>
+  <div class="kartu" id="daftar-kategori"></div>
+
+  <div class="judul-bagian"><h2>Vendor dan Jatuh Tempo</h2><span class="lembut">Pelunasan terdekat tampil paling atas</span></div>
+  <div class="kartu geser-tabel">
+    <table>
+      <thead><tr><th>Vendor</th><th>Total</th><th>Terbayar</th><th>Sisa</th><th>Jatuh Tempo</th><th>Status</th></tr></thead>
+      <tbody id="daftar-vendor"></tbody>
+    </table>
+    <form class="form-kecil" id="form-vendor" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+      <input type="text" id="v-nama" placeholder="Nama vendor baru" />
+      <input type="number" id="v-total" placeholder="Total biaya (Rp)" min="0" />
+      <input type="number" id="v-terbayar" placeholder="Sudah dibayar (Rp)" min="0" />
+      <input type="text" id="v-tempo" placeholder="Jatuh tempo, mis. 1 Feb 2027" />
+      <button class="tombol" type="submit">Tambah Vendor</button>
+    </form>
+  </div>
+
+  <div class="grid duo" style="margin-top:6px">
+    <div>
+      <div class="judul-bagian"><h2>Checklist Persiapan</h2><span class="lembut" id="cek-ringkas"></span></div>
+      <div class="kartu cek" id="daftar-cek"></div>
+    </div>
+    <div>
+      <div class="judul-bagian"><h2>Kalkulator Estimasi</h2></div>
+      <div class="kartu">
+        <p class="lembut">Perkiraan kasar untuk calon pengantin yang baru mulai menghitung.</p>
+        <div class="form-kecil">
+          <label class="lembut">Jumlah tamu undangan
+            <input type="number" id="k-tamu" value="500" min="0" step="50" /></label>
+          <label class="lembut">Gaya acara
+            <select id="k-gaya">
+              <option value="85000">Sederhana, di rumah atau aula</option>
+              <option value="150000" selected>Menengah, gedung serbaguna</option>
+              <option value="280000">Mewah, hotel atau ballroom</option>
+            </select></label>
+          <p class="lembut" style="margin-top:6px">Estimasi total kebutuhan</p>
+          <p class="hasil-kalk" id="k-hasil">Rp0</p>
+          <p class="lembut" id="k-rincian"></p>
+        </div>
+      </div>
+      <div class="judul-bagian"><h2>Tamu dan RSVP</h2></div>
+      <div class="kartu">
+        <div class="kat" style="border:none;padding:4px 0">
+          <b>Target undangan</b><div class="angka">500<span>orang</span></div><div class="angka">312<span>sudah RSVP</span></div>
+        </div>
+        <div class="bar"><i style="width:62%"></i></div>
+        <p class="lembut" style="margin-top:10px">Terhubung dengan undangan digital, konfirmasi tamu masuk otomatis.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Sampel dashboard oleh <a href="https://satsetjualan.my.id" style="color:#8a2432;font-weight:700">Satset Jualan</a>.
+    Nama, angka, dan vendor hanya contoh. Pada versi asli, data pasangan tersimpan dan hanya bisa dibuka lewat tautan khusus.
+    <p style="margin-top:12px"><button class="tombol terang" id="atur-ulang" type="button">Atur Ulang Data Contoh</button></p>
+  </footer>
+</div>
+<script>
+var rupiah = function(n){ return 'Rp' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+var bawaan = {
+  kategori: [
+    { nama:'Gedung dan venue', rencana:25000000, terbayar:10000000 },
+    { nama:'Katering 500 tamu', rencana:45000000, terbayar:15000000 },
+    { nama:'Dekorasi dan pelaminan', rencana:18000000, terbayar:5000000 },
+    { nama:'Foto dan video', rencana:12000000, terbayar:12000000 },
+    { nama:'Busana dan makeup', rencana:15000000, terbayar:7500000 },
+    { nama:'Undangan dan suvenir', rencana:8000000, terbayar:2000000 },
+    { nama:'Musik dan hiburan', rencana:7000000, terbayar:0 },
+    { nama:'Administrasi KUA dan lain lain', rencana:5000000, terbayar:1000000 }
+  ],
+  vendor: [
+    { nama:'Gedung Serbaguna Batununggal', total:25000000, terbayar:10000000, tempo:'1 Feb 2027' },
+    { nama:'Dapur Sinta Katering', total:45000000, terbayar:15000000, tempo:'6 Feb 2027' },
+    { nama:'Arunika Dekorasi', total:18000000, terbayar:5000000, tempo:'8 Feb 2027' },
+    { nama:'Lensa Kita Studio', total:12000000, terbayar:12000000, tempo:'Lunas' },
+    { nama:'Griya Ayu Makeup', total:15000000, terbayar:7500000, tempo:'10 Feb 2027' }
+  ],
+  cek: [
+    { teks:'Tentukan tanggal dan budget total', fase:'H-6 bulan', selesai:true },
+    { teks:'Booking gedung dan katering', fase:'H-6 bulan', selesai:true },
+    { teks:'Foto prewedding dan pilih undangan digital', fase:'H-4 bulan', selesai:true },
+    { teks:'Fitting busana pertama', fase:'H-3 bulan', selesai:false },
+    { teks:'Urus berkas KUA, N1 sampai N4 dari kelurahan', fase:'H-2 bulan', selesai:false },
+    { teks:'Kirim undangan digital ke daftar tamu', fase:'H-1 bulan', selesai:false },
+    { teks:'Pelunasan semua vendor', fase:'H-1 minggu', selesai:false },
+    { teks:'Gladi bersih dan siapkan amplop vendor', fase:'H-1 hari', selesai:false }
+  ]
+};
+var data;
+try { data = JSON.parse(localStorage.getItem('dashboard-nikah-sampel')) || JSON.parse(JSON.stringify(bawaan)); }
+catch(e){ data = JSON.parse(JSON.stringify(bawaan)); }
+function simpan(){ try{ localStorage.setItem('dashboard-nikah-sampel', JSON.stringify(data)); }catch(e){} }
+
+var tanggalNikah = new Date('2027-02-13T09:00:00+07:00');
+function gambar(){
+  var total = data.kategori.reduce(function(a,k){return a+k.rencana;},0);
+  var terbayar = data.kategori.reduce(function(a,k){return a+k.terbayar;},0);
+  var sisa = total - terbayar;
+  var hari = Math.max(0, Math.ceil((tanggalNikah - Date.now())/86400000));
+  var bulan = Math.max(1, Math.ceil(hari/30));
+  document.getElementById('sisa-hari').textContent = hari + ' hari lagi';
+  document.getElementById('kpi-total').textContent = rupiah(total);
+  document.getElementById('kpi-terbayar').textContent = rupiah(terbayar);
+  document.getElementById('kpi-persen').textContent = Math.round(terbayar/total*100) + '% dari total';
+  document.getElementById('kpi-sisa').textContent = rupiah(sisa);
+  document.getElementById('kpi-nabung').textContent = rupiah(sisa/bulan);
+  document.getElementById('kpi-bulan').textContent = 'selama ' + bulan + ' bulan ke depan';
+
+  document.getElementById('daftar-kategori').innerHTML = data.kategori.map(function(k,i){
+    var persen = Math.min(100, Math.round(k.terbayar/k.rencana*100));
+    return '<div class="kat"><div><b>'+k.nama+'</b><div class="bar bar-wrap"><i style="width:'+persen+'%"></i></div></div>'
+      + '<div class="angka">'+rupiah(k.rencana)+'<span>rencana</span></div>'
+      + '<div class="angka"><a href="#" data-kat="'+i+'" style="color:#8a2432;font-weight:700;text-decoration:none">'+rupiah(k.terbayar)+'</a><span>terbayar, '+persen+'%</span></div></div>';
+  }).join('');
+  document.querySelectorAll('[data-kat]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var k = data.kategori[Number(a.dataset.kat)];
+      var baru = prompt('Sudah terbayar untuk ' + k.nama + ' (Rp):', k.terbayar);
+      if (baru !== null && !isNaN(Number(baru))) { k.terbayar = Math.max(0, Number(baru)); simpan(); gambar(); }
+    });
+  });
+
+  document.getElementById('daftar-vendor').innerHTML = data.vendor.map(function(v){
+    var sisaV = v.total - v.terbayar;
+    var status = sisaV <= 0 ? '<span class="pil lunas">Lunas</span>'
+      : (v.terbayar > 0 ? '<span class="pil dp">DP masuk</span>' : '<span class="pil belum">Belum bayar</span>');
+    return '<tr><td><b>'+v.nama+'</b></td><td>'+rupiah(v.total)+'</td><td>'+rupiah(v.terbayar)+'</td><td><b>'+rupiah(Math.max(0,sisaV))+'</b></td><td>'+v.tempo+'</td><td>'+status+'</td></tr>';
+  }).join('');
+
+  document.getElementById('daftar-cek').innerHTML = data.cek.map(function(c,i){
+    return '<label><input type="checkbox" data-cek="'+i+'"'+(c.selesai?' checked':'')+' />'
+      + '<span class="'+(c.selesai?'selesai':'')+'">'+c.teks+'</span><span class="fase">'+c.fase+'</span></label>';
+  }).join('');
+  var beres = data.cek.filter(function(c){return c.selesai;}).length;
+  document.getElementById('cek-ringkas').textContent = beres + ' dari ' + data.cek.length + ' beres';
+  document.querySelectorAll('[data-cek]').forEach(function(cb){
+    cb.addEventListener('change', function(){
+      data.cek[Number(cb.dataset.cek)].selesai = cb.checked; simpan(); gambar();
+    });
+  });
+}
+document.getElementById('form-vendor').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var nama = document.getElementById('v-nama').value.trim();
+  if (!nama) return;
+  data.vendor.push({
+    nama: nama,
+    total: Number(document.getElementById('v-total').value) || 0,
+    terbayar: Number(document.getElementById('v-terbayar').value) || 0,
+    tempo: document.getElementById('v-tempo').value.trim() || '-'
+  });
+  simpan(); gambar(); ev.target.reset();
+});
+function kalkulator(){
+  var tamu = Number(document.getElementById('k-tamu').value) || 0;
+  var perTamu = Number(document.getElementById('k-gaya').value) || 0;
+  var katering = tamu * perTamu;
+  var tetap = 55000000;
+  document.getElementById('k-hasil').textContent = rupiah(katering + tetap);
+  document.getElementById('k-rincian').textContent =
+    'Katering sekitar ' + rupiah(katering) + ' untuk ' + tamu + ' tamu, ditambah venue, dekorasi, busana, foto, dan administrasi sekitar ' + rupiah(tetap) + '.';
+}
+document.getElementById('k-tamu').addEventListener('input', kalkulator);
+document.getElementById('k-gaya').addEventListener('change', kalkulator);
+document.getElementById('atur-ulang').addEventListener('click', function(){
+  data = JSON.parse(JSON.stringify(bawaan)); simpan(); gambar();
+});
+gambar(); kalkulator();
+</script>
+</body></html>

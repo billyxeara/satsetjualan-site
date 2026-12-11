@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Undangan Pernikahan Andika dan Laras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f6f4ef;color:#2c2a26;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.65;overflow-x:hidden}
+body.terkunci{overflow:hidden;height:100dvh}
+.judul{font-family:'Lora',Georgia,serif}
+.bungkus{max-width:600px;margin:0 auto;padding:0 24px}
+section{padding:66px 0;text-align:center}
+.label{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#5b7a6e}
+.lembut{color:#767165}
+.tombol{display:inline-flex;font-weight:700;font-size:15px;border-radius:999px;padding:13px 30px;background:#5b7a6e;color:#fff;border:none;cursor:pointer;text-decoration:none;box-shadow:0 3px 0 #41584e;transition:transform .12s,box-shadow .12s}
+.tombol:active{transform:translateY(2px);box-shadow:0 1px 0 #41584e}
+.tombol.garis{background:transparent;color:#2c2a26;border:1.5px solid #cfc9ba;box-shadow:none}
+.muncul{opacity:0;transform:translateY(30px);transition:opacity .85s ease,transform .85s cubic-bezier(.22,.9,.3,1);will-change:opacity,transform}
+.muncul.tampil{opacity:1;transform:none}
+#sampul{position:fixed;inset:0;z-index:80;background:#f6f4ef;display:flex;align-items:center;justify-content:center;transition:opacity .9s ease;will-change:opacity}
+#sampul.buka{opacity:0;pointer-events:none}
+h1{font-size:clamp(44px,12vw,60px);line-height:1.1;font-weight:600}
+h2{font-size:clamp(29px,8vw,37px);line-height:1.16;font-weight:600}
+/* Linimasa */
+.linimasa{position:relative;max-width:480px;margin:44px auto 0;text-align:left}
+.linimasa::before{content:'';position:absolute;left:19px;top:6px;bottom:6px;width:2px;background:#cfc9ba}
+.peristiwa{position:relative;padding:0 0 38px 62px}
+.peristiwa:last-child{padding-bottom:4px}
+.peristiwa .titik{position:absolute;left:8px;top:2px;width:24px;height:24px;border-radius:50%;background:#f6f4ef;border:2px solid #5b7a6e;display:grid;place-items:center}
+.peristiwa .titik::after{content:'';width:9px;height:9px;border-radius:50%;background:#5b7a6e}
+.peristiwa .tahun{font-weight:800;color:#5b7a6e;letter-spacing:.08em}
+.peristiwa h3{font-family:'Lora',Georgia,serif;font-size:22px;margin:2px 0 4px}
+.peristiwa p{color:#767165;font-size:14.5px}
+.mundur{display:flex;justify-content:center;gap:10px;margin-top:28px}
+.mundur div{background:#fff;border:1px solid #e2ddcf;border-radius:14px;min-width:68px;padding:14px 6px}
+.mundur b{display:block;font-size:26px;line-height:1.1}
+.mundur span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#767165}
+.kartu{background:#fff;border:1px solid #e2ddcf;border-radius:16px;padding:30px 26px;margin-top:20px}
+.peta{width:100%;height:270px;border:0;border-radius:12px;margin-top:18px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:13px 16px;border:1px solid #cfc9ba;border-radius:12px;background:#fff;color:#2c2a26}
+.rsvp{display:grid;gap:12px;margin-top:24px;text-align:left}
+#musik{position:fixed;right:16px;bottom:16px;z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid #cfc9ba;background:#fff;color:#5b7a6e;cursor:pointer;display:none;place-items:center}
+#musik.putar svg{animation:putar 5s linear infinite}@keyframes putar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.muncul{opacity:1;transform:none;transition:none}}
+</style></head>
+<body class="terkunci">
+<div id="sampul"><div style="text-align:center;padding:24px">
+  <p class="label">Cerita Kami Berlanjut</p>
+  <h1 class="judul" style="margin-top:18px">Andika<br/><span style="color:#5b7a6e;font-size:.6em">&amp;</span><br/>Laras</h1>
+  <p class="lembut" style="margin-top:18px">Sabtu, 17 Juli 2027 &middot; Malang</p>
+  <p class="lembut" style="margin-top:42px;font-size:14px">Kepada Bapak/Ibu/Saudara/i</p>
+  <p id="nama-tamu" style="font-size:20px;font-weight:700;margin:4px 0 24px">Tamu Undangan</p>
+  <button class="tombol" id="buka" type="button">Buka Undangan</button>
+</div></div>
+<button id="musik" type="button" aria-label="Musik latar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+<main>
+<section><div class="bungkus">
+  <p class="label muncul">Mempelai</p>
+  <h2 class="judul muncul" style="margin-top:20px">Andika Pramudya, S.T.</h2>
+  <p class="lembut muncul">Putra dari Bapak H. Bambang Pramudya dan Ibu Hj. Wulan Pramudya</p>
+  <p class="judul muncul" style="font-size:28px;color:#5b7a6e;margin:20px 0">&amp;</p>
+  <h2 class="judul muncul">Laras Sekar Ayu, S.Psi.</h2>
+  <p class="lembut muncul">Putri dari Bapak Ir. H. Dwi Sekar dan Ibu Hj. Ratih Sekar</p>
+</div></section>
+<section style="background:#efece2"><div class="bungkus">
+  <p class="label muncul">Perjalanan Kami</p>
+  <h2 class="judul muncul" style="margin-top:14px">Dari Kenalan Jadi<br/>Teman Hidup</h2>
+  <div class="linimasa">
+    <div class="peristiwa muncul"><span class="titik"></span>
+      <p class="tahun">2019</p><h3>Pertama Bertemu</h3>
+      <p>Dipertemukan di acara kampus di Malang. Andika meminjamkan payung saat hujan deras, Laras mengembalikannya seminggu kemudian, sekalian mengajak ngopi.</p>
+    </div>
+    <div class="peristiwa muncul"><span class="titik"></span>
+      <p class="tahun">2021</p><h3>Resmi Pacaran</h3>
+      <p>Setelah dua tahun berteman, Andika memberanikan diri menyatakan perasaan di Alun Alun Malang, tepat di bangku yang sama tempat mereka pertama mengobrol.</p>
+    </div>
+    <div class="peristiwa muncul"><span class="titik"></span>
+      <p class="tahun">2025</p><h3>Lamaran</h3>
+      <p>Di hadapan kedua keluarga, Andika melamar Laras. Jawabannya iya, disertai tangis bahagia dan tumpeng buatan ibu.</p>
+    </div>
+    <div class="peristiwa muncul"><span class="titik"></span>
+      <p class="tahun">2027</p><h3>Menikah</h3>
+      <p>Dan kini, babak terpenting dimulai. Kami ingin Bapak/Ibu/Saudara/i hadir menyaksikannya.</p>
+    </div>
+  </div>
+</div></section>
+<section><div class="bungkus">
+  <p class="label muncul">Menghitung Hari</p>
+  <h2 class="judul muncul" style="margin-top:12px">Sabtu, 17 Juli 2027</h2>
+  <div class="mundur muncul">
+    <div><b id="m-hari">0</b><span>Hari</span></div><div><b id="m-jam">0</b><span>Jam</span></div>
+    <div><b id="m-menit">0</b><span>Menit</span></div><div><b id="m-detik">0</b><span>Detik</span></div>
+  </div>
+  <div class="kartu muncul">
+    <h2 class="judul">Akad Nikah</h2>
+    <p style="font-weight:700;color:#5b7a6e;margin-top:8px">09.00 sampai 11.00 WIB</p>
+    <p class="lembut">Masjid Agung Jami Malang<br/>Jl. Merdeka Barat, Malang</p>
+  </div>
+  <div class="kartu muncul">
+    <h2 class="judul">Resepsi</h2>
+    <p style="font-weight:700;color:#5b7a6e;margin-top:8px">11.00 sampai 13.00 WIB</p>
+    <p class="lembut">Hotel Savana Malang<br/>Jl. Letjen Sutoyo No. 30, Malang</p>
+    <iframe class="peta" title="Peta lokasi resepsi" loading="lazy" src="https://www.google.com/maps?q=Hotel+Savana+Malang&output=embed"></iframe>
+    <p style="margin-top:18px"><a class="tombol" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Hotel+Savana+Malang">Petunjuk Arah di Google Maps</a></p>
+  </div>
+</div></section>
+<section style="background:#efece2"><div class="bungkus">
+  <p class="label muncul">Amplop Digital</p>
+  <p class="lembut muncul" style="margin-top:14px">Mandiri atas nama Andika Pramudya</p>
+  <p class="muncul" id="nomor-rek" style="font-size:22px;font-weight:800;margin:8px 0 18px">1440 9988 7766</p>
+  <button class="tombol garis muncul" id="salin" type="button">Salin Nomor</button>
+  <p class="label muncul" style="margin-top:60px">Konfirmasi Kehadiran</p>
+  <h2 class="judul muncul" style="margin-top:12px">RSVP</h2>
+  <form class="rsvp muncul" id="form-rsvp">
+    <input id="rsvp-nama" type="text" placeholder="Nama Anda" />
+    <select id="rsvp-hadir"><option>Hadir</option><option>Berhalangan</option><option>Masih ragu</option></select>
+    <textarea id="rsvp-ucapan" rows="3" placeholder="Ucapan dan doa"></textarea>
+    <button class="tombol" type="submit" style="justify-content:center">Kirim via WhatsApp</button>
+  </form>
+  <p class="judul muncul" style="font-size:28px;margin-top:52px">Andika &amp; Laras</p>
+  <p class="lembut muncul" style="font-size:13px;margin-top:8px">beserta keluarga besar<br/>Undangan digital oleh <a href="https://satsetjualan.my.id" style="color:#5b7a6e;font-weight:700">Satset Jualan</a>, sampel model Timeline, data hanya contoh.</p>
+</div></section>
+</main>
+<script>
+// Musik latar orisinal WebAudio
+var ctx=null,musikJalan=false,timerMusik=null,langkah=0;
+var nada=[261.63,329.63,392,523.25,392,329.63,293.66,349.23,440,587.33,440,349.23];
+function mainkanNada(){if(!ctx)return;var t=ctx.currentTime;
+var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=nada[langkah%nada.length];
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);
+o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.7);
+if(langkah%4===0){var b=ctx.createOscillator(),g2=ctx.createGain();b.type='triangle';b.frequency.value=nada[langkah%nada.length]/2;
+g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(.07,t+.05);g2.gain.exponentialRampToValueAtTime(.0001,t+2.4);
+b.connect(g2);g2.connect(ctx.destination);b.start(t);b.stop(t+2.5);}langkah++;}
+function mulaiMusik(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();
+if(ctx.state==='suspended')ctx.resume();if(musikJalan)return;musikJalan=true;mainkanNada();
+timerMusik=setInterval(mainkanNada,620);var m=document.getElementById('musik');if(m)m.classList.add('putar');}
+function hentiMusik(){musikJalan=false;clearInterval(timerMusik);var m=document.getElementById('musik');if(m)m.classList.remove('putar');}
+var tamu=new URLSearchParams(location.search).get('to');
+if(tamu){var el=document.getElementById('nama-tamu');if(el)el.textContent=tamu;}
+var pengamat=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('tampil');pengamat.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.muncul').forEach(function(el){pengamat.observe(el);});
+
+document.getElementById('buka').addEventListener('click',function(){
+  var s=document.getElementById('sampul'); if(s)s.classList.add('buka');
+  document.body.classList.remove('terkunci');
+  document.getElementById('musik').style.display='grid';
+  mulaiMusik();
+  setTimeout(function(){if(s)s.style.display='none';},1050);
+});
+document.getElementById('musik').addEventListener('click',function(){musikJalan?hentiMusik():mulaiMusik();});
+var tujuan=new Date('2027-07-17T09:00:00+07:00').getTime();
+function mundur(){var s=Math.max(0,tujuan-Date.now());
+  document.getElementById('m-hari').textContent=Math.floor(s/86400000);
+  document.getElementById('m-jam').textContent=Math.floor(s%86400000/3600000);
+  document.getElementById('m-menit').textContent=Math.floor(s%3600000/60000);
+  document.getElementById('m-detik').textContent=Math.floor(s%60000/1000);}
+mundur();setInterval(mundur,1000);
+document.getElementById('salin').addEventListener('click',function(){var b=this;
+  if(navigator.clipboard)navigator.clipboard.writeText(document.getElementById('nomor-rek').textContent.replace(/\s/g,''));
+  b.textContent='Tersalin';setTimeout(function(){b.textContent='Salin Nomor';},1800);});
+document.getElementById('form-rsvp').addEventListener('submit',function(ev){ev.preventDefault();
+  var nama=document.getElementById('rsvp-nama').value||tamu||'Tamu';
+  var teks='Halo Andika dan Laras, saya '+nama+'. Konfirmasi kehadiran: '+document.getElementById('rsvp-hadir').value+'. '+document.getElementById('rsvp-ucapan').value;
+  window.open('https://wa.me/6281515682636?text='+encodeURIComponent(teks),'_blank');});
+
+</script>
+</body></html>
