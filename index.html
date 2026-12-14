@@ -82,6 +82,13 @@
       .tautan-nav a:hover { color: var(--tinta); background: var(--panel2); }
       @media (max-width: 640px) { .tautan-nav a.sembunyi { display: none; } }
 
+      /* Pilihan bahasa */
+      .bahasa { display: flex; gap: 2px; background: var(--panel2); border: 1px solid var(--garis); border-radius: 999px; padding: 3px; }
+      .bahasa button { border: none; background: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 800; color: var(--lembut); padding: 6px 12px; border-radius: 999px; transition: background .2s, color .2s; }
+      .bahasa button.aktif { background: var(--aksen); color: #ffffff; box-shadow: 0 2px 0 var(--aksen-gelap); }
+      .bahasa button:focus-visible { outline: 2px solid var(--aksen); outline-offset: 2px; }
+
+
       /* Tombol terasa 3D, bayangan lembut */
       .tombol {
         display: inline-flex; align-items: center; gap: 8px;
@@ -246,6 +253,10 @@
         <a class="sembunyi" href="#cara-kerja">Cara Kerja</a>
         <a class="sembunyi" href="#paket">Paket</a>
         <a class="sembunyi" href="#faq">FAQ</a>
+        <div class="bahasa" role="group" aria-label="Pilihan bahasa, language selection">
+          <button type="button" id="bahasa-id" class="aktif" aria-pressed="true">ID</button>
+          <button type="button" id="bahasa-en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </nav>
 
@@ -575,10 +586,15 @@
       document.querySelectorAll('.reveal').forEach(function (el) { pengamat.observe(el); });
 
       // Demo rekap otomatis
-      var dataRekap = [
+      var dataRekapId = [
         ['Bu Rina', 'Risol mayo', '20 pcs', 'Besok pagi, ambil sendiri'],
         ['Pak Dedi', 'Snack box', '15 kotak', 'Hari ini 10.00, kirim'],
         ['Mbak Sari', 'Risol mayo + brulee', '10 pcs + 5 cup', 'Sore ini']
+      ];
+      var dataRekapEn = [
+        ['Ms. Rina', 'Mayo risoles', '20 pcs', 'Tomorrow morning, pickup'],
+        ['Mr. Dedi', 'Snack boxes', '15 boxes', 'Today 10.00, delivery'],
+        ['Ms. Sari', 'Mayo risoles + brulee', '10 pcs + 5 cups', 'This afternoon']
       ];
       var tombolRekap = document.getElementById('tombol-rekap');
       var isiRekap = document.getElementById('isi-rekap');
@@ -589,8 +605,9 @@
         if (sedangJalan) return;
         sedangJalan = true;
         isiRekap.innerHTML = '';
-        statusRekap.textContent = 'Membaca pesanan dari chat...';
-        tombolRekap.textContent = 'Sedang Merekap...';
+        var dataRekap = bahasaAktif === 'en' ? dataRekapEn : dataRekapId;
+        statusRekap.textContent = bahasaAktif === 'en' ? 'Reading orders from the chats...' : 'Membaca pesanan dari chat...';
+        tombolRekap.textContent = bahasaAktif === 'en' ? 'Recapping...' : 'Sedang Merekap...';
 
         dataRekap.forEach(function (baris, i) {
           setTimeout(function () {
@@ -611,16 +628,94 @@
         setTimeout(function () {
           var trTotal = document.createElement('tr');
           trTotal.className = 'baris-rekap total';
-          trTotal.innerHTML = '<td colspan="2">Total pesanan tercatat</td><td>3 pesanan</td><td>Siap diproduksi</td>';
+          trTotal.innerHTML = bahasaAktif === 'en' ? '<td colspan="2">Total orders recorded</td><td>3 orders</td><td>Ready to prepare</td>' : '<td colspan="2">Total pesanan tercatat</td><td>3 pesanan</td><td>Siap diproduksi</td>';
           isiRekap.appendChild(trTotal);
           requestAnimationFrame(function () {
             requestAnimationFrame(function () { trTotal.classList.add('muncul'); });
           });
-          statusRekap.textContent = 'Selesai. Tiga pesanan tercatat rapi, tanpa dicatat ulang satu satu.';
-          tombolRekap.textContent = 'Jalankan Lagi';
+          statusRekap.textContent = bahasaAktif === 'en' ? 'Done. Three orders recorded neatly, with no retyping one by one.' : 'Selesai. Tiga pesanan tercatat rapi, tanpa dicatat ulang satu satu.';
+          tombolRekap.textContent = bahasaAktif === 'en' ? 'Run It Again' : 'Jalankan Lagi';
           sedangJalan = false;
         }, 450 * (dataRekap.length + 1));
       });
+
+
+      function resetDemo() {
+        sedangJalan = false;
+        isiRekap.innerHTML = bahasaAktif === 'en'
+          ? '<tr id="baris-kosong"><td colspan="4" class="demo-kosong">No recap yet. Press the button below to run it.</td></tr>'
+          : '<tr id="baris-kosong"><td colspan="4" class="demo-kosong">Belum ada rekap. Tekan tombol di bawah untuk menjalankannya.</td></tr>';
+        statusRekap.textContent = bahasaAktif === 'en' ? 'Sample data, not real orders.' : 'Contoh data, bukan pesanan sungguhan.';
+        tombolRekap.textContent = bahasaAktif === 'en' ? 'Run the Automatic Recap' : 'Jalankan Rekap Otomatis';
+      }
+
+      // Pilihan bahasa ID dan EN, bawaan Indonesia, pilihan tersimpan
+      var terjemahan = {"Cara Kerja": "How It Works", "Paket": "Packages", "FAQ": "FAQ", "Usaha punya kamu, kami yang jualin": "Your business, we help you sell", "Pesanan masuk lewat WhatsApp, <span class=\"sorot\">rekapnya masih manual</span> sampai malam?": "Orders come in on WhatsApp, <span class=\"sorot\">still recapping by hand</span> late into the night?", "Kami bantu pemilik usaha merapikan proses yang selama ini manual dan makan waktu, memakai automation dan AI. Yang kami jual bukan aplikasi, tapi hasil: pekerjaan berulang yang tadinya dikerjakan tangan jadi berjalan sendiri, dan kamu bisa fokus jualan.": "We help small business owners tidy up manual, time consuming processes with automation and AI. What we sell is not an app, it is the outcome: repetitive work that used to be done by hand runs on its own, so you can focus on selling.", "Ceritakan Masalahmu": "Tell Us Your Problem", "Lihat Contoh Rekap Otomatis": "See an Automatic Recap Example", "Tanpa komitmen. Ceritakan dulu alur usahamu, kami dengarkan, baru kami usulkan yang masuk akal.": "No commitment. Tell us how your business runs first, we listen, then we suggest what actually makes sense.", "2 minggu": "2 weeks", "paket yang sedang dibuka, ruang lingkup jelas sejak awal": "packages currently open, with a clear scope from the start", "DP di depan, pelunasan saat serah terima": "down payment upfront, balance on handover", "aftersales setelah serah terima, dibantu sampai beres": "of after sales support after handover, helped until it works", "Kedengarannya familiar?": "Sound familiar?", "Tiga hal yang paling sering bikin pemilik usaha <span class=\"sorot-oranye\">kehabisan waktu</span>": "Three things that most often leave business owners <span class=\"sorot-oranye\">out of time</span>", "Pesanan tercecer di chat": "Orders scattered across chats", "Order masuk dari WhatsApp, dicatat ulang ke buku atau spreadsheet satu satu. Sekali kelewat, pelanggan kecewa dan kamu yang repot sendiri.": "Orders arrive on WhatsApp and get copied into a notebook or spreadsheet one by one. Miss just one, and the customer is disappointed while you sort out the mess.", "Pertanyaan yang itu itu saja": "The same questions, over and over", "Harga berapa, jam buka, cara pesan, ongkir ke sini berapa. Dijawab manual puluhan kali sehari, padahal jawabannya tidak pernah berubah.": "How much is it, when do you open, how do I order, what is the delivery fee. Answered by hand dozens of times a day, even though the answers never change.", "Laporan dibuat dari nol": "Reports built from scratch", "Rekap harian dan laporan akhir bulan disusun manual dari catatan yang berserakan. Makan waktu, dan rawan salah hitung di tengah jalan.": "Daily recaps and month end reports are assembled by hand from scattered notes. It eats time, and mistakes creep in along the way.", "Contoh nyata": "A real example", "Dari chat berantakan jadi <span class=\"sorot\">rekap rapi</span>, tanpa dicatat ulang": "From messy chats to a <span class=\"sorot\">tidy recap</span>, with no retyping", "Ini gambaran sederhananya. Pesanan yang masuk lewat chat dikumpulkan dan disusun jadi tabel rekap yang siap dicek, lengkap dengan totalnya. Tekan tombolnya dan lihat sendiri.": "Here is the simple picture. Orders that arrive by chat are collected and arranged into a recap table that is ready to check, totals included. Press the button and see for yourself.", "Pesanan masuk di WhatsApp": "Orders arriving on WhatsApp", "Rekap otomatis": "Automatic recap", "Pelanggan": "Customer", "Pesanan": "Order", "Jumlah": "Quantity", "Status": "Status", "Belum ada rekap. Tekan tombol di bawah untuk menjalankannya.": "No recap yet. Press the button below to run it.", "Jalankan Rekap Otomatis": "Run the Automatic Recap", "Contoh data, bukan pesanan sungguhan.": "Sample data, not real orders.", "Cara kerja": "How it works", "Tiga langkah, <span class=\"sorot\">tanpa ribet</span> di pihakmu": "Three steps, <span class=\"sorot\">no hassle</span> on your side", "1. Ceritakan alur usahamu": "1. Tell us how your business runs", "Kita ngobrol dulu lewat WhatsApp. Kamu ceritakan pekerjaan manual yang paling makan waktu, kami dengarkan dan petakan mana yang paling layak diotomatiskan.": "We start with a WhatsApp chat. You describe the manual work that eats the most time, we listen and map out what is most worth automating.", "2. Kami bangun otomatisasinya": "2. We build the automation", "Setelah DP masuk dan bahan dari kamu lengkap, kami kerjakan satu alur yang disepakati. Ruang lingkup terkunci sejak awal, jadi tidak ada kejutan di tengah jalan.": "Once the down payment is in and your materials are complete, we build the one workflow we agreed on. The scope is locked from the start, so there are no surprises midway.", "3. Serah terima dan didampingi": "3. Handover, with support", "Kamu terima hasil yang berjalan plus panduan pakai singkat. Selama 2 minggu aftersales, pertanyaan setup dan kendala pemakaian kami bantu sampai beres.": "You receive a working result plus a short usage guide. During the 2 weeks of after sales support, we help with setup questions and usage issues until they are resolved.", "Paket yang dibuka": "Packages now open", "Dua paket, <span class=\"sorot\">harga dan isi jelas</span> dari awal": "Two packages, <span class=\"sorot\">clear price and contents</span> from the start", "Paket Rapiin Proses": "Process Cleanup Package", "Otomatisasi satu alur kerja bisnis. Contohnya rekap pesanan, input data berulang, pengingat follow up, atau laporan harian yang selama ini dikerjakan manual.": "Automation for one business workflow. For example order recaps, repetitive data entry, follow up reminders, or the daily report you have been doing by hand.", "Rp2.500.000 <small>sekali bayar</small>": "Rp2,500,000 <small>one time</small>", "DP 50% di depan, Rp1.250.000. Pelunasan saat serah terima.": "50% down payment upfront, Rp1,250,000. Balance on handover.", "Cocok untuk pemilik usaha yang setiap hari mengulang pekerjaan yang sama di spreadsheet, chat, atau catatan manual.": "Made for business owners who repeat the same work every day in spreadsheets, chats, or manual notes.", "Tanya Paket Rapiin Proses": "Ask About the Process Cleanup Package", "Buat chat yang ramai": "For busy chats", "Paket Asisten WhatsApp": "WhatsApp Assistant Package", "Chatbot WhatsApp plus daftar tanya jawab, supaya pertanyaan yang itu itu saja seperti harga, jam buka, cara pesan, dan ongkir bisa dijawab otomatis tanpa menunggu admin.": "A WhatsApp chatbot plus a question and answer list, so repetitive questions like prices, opening hours, how to order, and delivery fees get answered automatically without waiting for an admin.", "Rp3.500.000 <small>sekali bayar</small>": "Rp3,500,000 <small>one time</small>", "DP 50% di depan, Rp1.750.000. Pelunasan saat serah terima.": "50% down payment upfront, Rp1,750,000. Balance on handover.", "Cocok untuk usaha yang chat-nya ramai oleh pertanyaan berulang dan admin sering kewalahan membalas satu satu.": "Made for businesses whose chats are full of repetitive questions, where the admin often cannot keep up replying one by one.", "Tanya Paket Asisten WhatsApp": "Ask About the WhatsApp Assistant Package", "Ketentuan ringkas": "Terms in brief", "Semua batas ditulis <span class=\"sorot\">sebelum pekerjaan dimulai</span>": "Every boundary is written down <span class=\"sorot\">before work begins</span>", "Ruang lingkup terkunci": "Locked scope", "Paket Rapiin Proses mencakup satu alur kerja, Paket Asisten WhatsApp mencakup FAQ awal. Permintaan di luar itu dicatat sebagai pekerjaan baru dengan penawaran terpisah, disepakati dulu sebelum dikerjakan.": "The Process Cleanup Package covers one workflow, the WhatsApp Assistant Package covers an initial FAQ set. Requests beyond that are recorded as new work with a separate quote, agreed before anything is done.", "Revisi 2 putaran": "2 rounds of revisions", "Termasuk 2 putaran revisi dalam ruang lingkup yang sama, berupa perbaikan atau penyesuaian kecil atas hasil yang sudah sesuai kesepakatan awal. Fitur baru atau perubahan arah bukan revisi.": "Includes 2 rounds of revisions within the same scope, meaning fixes or small adjustments to a result that already matches the original agreement. New features or a change of direction are not revisions.", "Pembayaran dan timeline": "Payment and timeline", "DP 50% di depan, pekerjaan mulai setelah DP masuk dan bahan dari kamu lengkap. Keterlambatan bahan atau konfirmasi menggeser jadwal selesai sebesar keterlambatannya.": "50% down payment upfront, work starts once it is received and your materials are complete. Late materials or confirmations shift the finish date by the same amount.", "Aftersales 2 minggu": "2 weeks of after sales support", "Selama 2 minggu setelah serah terima, pertanyaan setup dan kendala pemakaian dibantu sampai beres. Kesalahan pengerjaan dari pihak kami diperbaiki tanpa biaya selama masa ini.": "For 2 weeks after handover, setup questions and usage issues are helped until resolved. Mistakes on our side are fixed free of charge during this period.", "Kesalahan kami vs kebutuhan baru": "Our mistakes vs new needs", "Hasil yang tidak sesuai kesepakatan awal adalah tanggung jawab kami. Penyesuaian karena perubahan kebutuhanmu, perubahan kebijakan platform seperti WhatsApp atau Instagram, atau layanan pihak ketiga, adalah pekerjaan tambahan dengan penawaran terpisah.": "A result that does not match the original agreement is our responsibility. Adjustments due to your changing needs, platform policy changes such as WhatsApp or Instagram, or third party services, are additional work with a separate quote.", "Satu penanggung jawab": "One decision maker", "Kamu menunjuk satu penanggung jawab keputusan agar konfirmasi tidak bercabang. Pekerjaan yang dimulai dianggap sebagai persetujuan atas ketentuan ini.": "You appoint one decision maker so confirmations do not branch out. Starting the work counts as agreement to these terms.", "Sering ditanyakan": "Frequently asked", "Pertanyaan yang <span class=\"sorot\">paling sering masuk</span>": "The questions that <span class=\"sorot\">come in most often</span>", "Bisa. Kamu cukup ceritakan alur usahamu seperti biasa, urusan teknisnya kami yang pegang. Hasilnya disertai panduan pakai singkat, dan selama masa aftersales kamu bisa bertanya kapan pun ada yang membingungkan.": "Yes. Just describe how your business runs as usual, we handle the technical side. The result comes with a short usage guide, and during the after sales period you can ask whenever something is confusing.", "Bedanya dua paket itu apa?": "What is the difference between the two packages?", "Paket Rapiin Proses mengotomatiskan satu pekerjaan manual di belakang layar, misalnya rekap pesanan atau laporan harian. Paket Asisten WhatsApp menjawab pertanyaan pelanggan yang berulang secara otomatis di chat. Kalau bingung mana yang cocok, ceritakan dulu masalahmu, kami bantu pilihkan yang paling berdampak.": "The Process Cleanup Package automates one manual job behind the scenes, such as order recaps or daily reports. The WhatsApp Assistant Package answers repetitive customer questions automatically in chat. If you are unsure which fits, tell us your problem first and we will help pick the one with the most impact.", "Bayarnya bagaimana?": "How does payment work?", "DP 50% di depan untuk memulai pekerjaan, sisanya dilunasi saat serah terima. Paket Rapiin Proses DP-nya Rp1.250.000, Paket Asisten WhatsApp DP-nya Rp1.750.000. Tidak ada biaya tersembunyi di luar yang tertulis di halaman ini.": "50% down payment upfront to start the work, the rest is settled on handover. The Process Cleanup Package down payment is Rp1,250,000, the WhatsApp Assistant Package down payment is Rp1,750,000. There are no hidden fees beyond what is written on this page.", "Kalau di tengah jalan saya mau tambah fitur?": "What if I want to add a feature midway?", "Boleh, dan itu hal yang wajar. Permintaan di luar ruang lingkup awal kami catat sebagai pekerjaan baru dengan penawaran terpisah, kamu setujui dulu harganya sebelum kami kerjakan. Yang termasuk revisi gratis adalah penyesuaian kecil dalam ruang lingkup yang sama, sebanyak 2 putaran.": "That is fine, and perfectly normal. Requests outside the original scope are recorded as new work with a separate quote, and you approve the price before we do anything. Free revisions cover small adjustments within the same scope, up to 2 rounds.", "Setelah serah terima, kalau ada kendala bagaimana?": "After handover, what if something goes wrong?", "Selama 2 minggu aftersales, pertanyaan setup dan kendala pemakaian kami jawab dan bantu sampai beres di hari yang sama. Kalau kendalanya karena kesalahan pengerjaan kami, perbaikannya tanpa biaya.": "During the 2 weeks of after sales support, setup questions and usage issues are answered and helped until resolved on the same day. If the issue is caused by our mistake, the fix is free of charge.", "Boleh lihat contohnya dulu sebelum memutuskan?": "Can I see an example before deciding?", "Boleh banget. Chat kami di WhatsApp, kami kirimkan contoh demo singkat supaya kamu bisa lihat sendiri bedanya proses manual dan proses otomatis, tanpa komitmen apa pun.": "Absolutely. Chat with us on WhatsApp and we will send a short demo so you can see the difference between a manual process and an automated one yourself, with no commitment at all.", "Usaha punya kamu, <span class=\"sorot\">kami yang jualin</span>": "Your business, <span class=\"sorot\">we help you sell</span>", "Ceritakan pekerjaan manual yang paling menyita waktumu hari ini. Kami dengarkan dulu, lalu kami usulkan langkah paling masuk akal untuk usahamu.": "Tell us about the manual work that takes up most of your time today. We listen first, then suggest the most sensible step for your business.", "Mulai Ngobrol di WhatsApp": "Start Chatting on WhatsApp", "Membantu pemilik usaha merapikan proses manual memakai automation dan AI, supaya waktu kembali ke hal yang menghasilkan.": "Helping business owners tidy up manual processes with automation and AI, so time goes back to what actually earns.", "Jelajahi": "Explore", "Paket dan Harga": "Packages and Pricing", "Ketentuan": "Terms", "Portofolio Satset Jualan": "Satset Jualan Portfolio", "Terhubung": "Connect", "WhatsApp": "WhatsApp", "Katalog Produk Digital": "Digital Product Catalog", "Satset Jualan, satsetjualan.my.id. Harga dan ketentuan di halaman ini berlaku untuk ruang lingkup yang tertulis.": "Satset Jualan, satsetjualan.my.id. The prices and terms on this page apply to the scope as written.", "Chat WhatsApp": "Chat on WhatsApp", "Bu Rina": "Ms. Rina", "Pak Dedi": "Mr. Dedi", "Mbak Sari": "Ms. Sari"};
+      var terjemahanTeks = {"Satu alur kerja berjalan otomatis": "One workflow running automatically", "Panduan pakai singkat": "A short usage guide", "Sesi serah terima tertulis": "A written handover session", "Aftersales 2 minggu setelah serah terima": "2 weeks of after sales support after handover", "Asisten WhatsApp aktif dan siap dipakai": "A WhatsApp assistant active and ready to use", "Daftar FAQ awal sesuai usahamu": "An initial FAQ list tailored to your business", "Panduan mengubah jawaban sendiri": "A guide to editing the answers yourself", "Saya tidak paham teknologi, bisa tetap pakai?": "I am not tech savvy, can I still use this?", "Bedanya dua paket itu apa?": "What is the difference between the two packages?", "Bayarnya bagaimana?": "How does payment work?", "Kalau di tengah jalan saya mau tambah fitur?": "What if I want to add a feature midway?", "Setelah serah terima, kalau ada kendala bagaimana?": "After handover, what if something goes wrong?", "Boleh lihat contohnya dulu sebelum memutuskan?": "Can I see an example before deciding?", "Kak pesan risol mayo 20 pcs buat besok pagi ya, ambil sendiri": "Hi, I would like 20 mayo risoles for tomorrow morning, I will pick them up myself", "Snack box 15 kotak buat rapat jam 10, kirim ke kantor": "15 snack boxes for a 10 o'clock meeting, please deliver to the office", "Risol mayo 10 pcs sama brulee 5 cup, buat sore ini bisa?": "10 mayo risoles and 5 brulee cups, is this afternoon possible?"};
+      var tautanWaEn = {"https://wa.me/6281515682636?text=Halo%20Satset%20Jualan%2C%20pesanan%20di%20usaha%20saya%20masih%20saya%20rekap%20manual.%20Boleh%20dibantu%3F": "https://wa.me/6281515682636?text=Hello%20Satset%20Jualan%2C%20I%20still%20recap%20my%20business%20orders%20by%20hand.%20Can%20you%20help%3F", "https://wa.me/6281515682636?text=Halo%20Satset%20Jualan%2C%20saya%20tertarik%20Paket%20Rapiin%20Proses.%20Boleh%20cerita%20dulu%20soal%20alur%20usaha%20saya%3F": "https://wa.me/6281515682636?text=Hello%20Satset%20Jualan%2C%20I%20am%20interested%20in%20the%20Process%20Cleanup%20Package.%20Can%20I%20tell%20you%20about%20how%20my%20business%20runs%20first%3F", "https://wa.me/6281515682636?text=Halo%20Satset%20Jualan%2C%20saya%20tertarik%20Paket%20Asisten%20WhatsApp.%20Chat%20usaha%20saya%20ramai%20pertanyaan%20berulang.": "https://wa.me/6281515682636?text=Hello%20Satset%20Jualan%2C%20I%20am%20interested%20in%20the%20WhatsApp%20Assistant%20Package.%20My%20business%20chat%20is%20full%20of%20repetitive%20questions.", "https://wa.me/6281515682636?text=Halo%20Satset%20Jualan%2C%20saya%20mau%20cerita%20soal%20proses%20manual%20di%20usaha%20saya": "https://wa.me/6281515682636?text=Hello%20Satset%20Jualan%2C%20I%20would%20like%20to%20talk%20about%20the%20manual%20processes%20in%20my%20business", "https://wa.me/6281515682636?text=Halo%20Satset%20Jualan%2C%20saya%20mau%20tanya%20soal%20rapiin%20proses%20usaha%20saya": "https://wa.me/6281515682636?text=Hello%20Satset%20Jualan%2C%20I%20would%20like%20to%20ask%20about%20tidying%20up%20my%20business%20processes"};
+      var bahasaAktif = 'id';
+      function rapikanTeks(t) { return t.trim().replace(/\s+/g, ' '); }
+      var elemenTerjemah = document.querySelectorAll('h1,h2,h3,p,a,span.label-bagian,span.lencana,.ket,.dp,.demo-judul,.footer-judul,.harga,.nilai,th,.demo-kosong,.nama');
+      elemenTerjemah.forEach(function (el) {
+        if (el.classList.contains('merek')) return;
+        el.dataset.idHtml = el.innerHTML;
+      });
+      var simpulTeks = [];
+      document.querySelectorAll('.daftar-cek li, .faq-tanya, .gelembung').forEach(function (el) {
+        el.childNodes.forEach(function (n) {
+          if (n.nodeType === 3 && rapikanTeks(n.textContent)) {
+            simpulTeks.push({ simpul: n, asli: n.textContent });
+          }
+        });
+      });
+      document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) { a.dataset.idHref = a.getAttribute('href'); });
+      var metaAsli = {
+        judul: document.title,
+        deskripsi: document.querySelector('meta[name="description"]').getAttribute('content')
+      };
+      function aturBahasa(bahasa) {
+        bahasaAktif = bahasa === 'en' ? 'en' : 'id';
+        document.documentElement.lang = bahasaAktif;
+        try { localStorage.setItem('satset-bahasa', bahasaAktif); } catch (e) {}
+        document.getElementById('bahasa-id').classList.toggle('aktif', bahasaAktif === 'id');
+        document.getElementById('bahasa-en').classList.toggle('aktif', bahasaAktif === 'en');
+        document.getElementById('bahasa-id').setAttribute('aria-pressed', bahasaAktif === 'id' ? 'true' : 'false');
+        document.getElementById('bahasa-en').setAttribute('aria-pressed', bahasaAktif === 'en' ? 'true' : 'false');
+        elemenTerjemah.forEach(function (el) {
+          if (!el.dataset.idHtml) return;
+          var kunci = rapikanTeks(el.dataset.idHtml);
+          el.innerHTML = bahasaAktif === 'en' && terjemahan[kunci] ? terjemahan[kunci] : el.dataset.idHtml;
+        });
+        simpulTeks.forEach(function (item) {
+          var kunci = rapikanTeks(item.asli);
+          item.simpul.textContent = bahasaAktif === 'en' && terjemahanTeks[kunci] ? terjemahanTeks[kunci] : item.asli;
+        });
+        document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
+          var asli = a.dataset.idHref;
+          a.setAttribute('href', bahasaAktif === 'en' && tautanWaEn[asli] ? tautanWaEn[asli] : asli);
+        });
+        document.querySelectorAll('img[alt]').forEach(function (img) {
+          if (!img.dataset.idAlt) img.dataset.idAlt = img.getAttribute('alt');
+          img.setAttribute('alt', bahasaAktif === 'en' ? img.dataset.idAlt.replace('Logo', 'Logo') : img.dataset.idAlt);
+        });
+        var tabel = document.querySelector('table.rekap');
+        if (tabel) tabel.setAttribute('aria-label', bahasaAktif === 'en' ? 'Example automatic order recap table' : 'Contoh tabel rekap pesanan otomatis');
+        if (bahasaAktif === 'en') {
+          document.title = 'Satset Jualan, Process Cleanup and WhatsApp Assistant for Small Businesses';
+          document.querySelector('meta[name="description"]').setAttribute('content', 'Satset Jualan helps business owners tidy up time consuming manual processes: automatic WhatsApp order recaps and a WhatsApp assistant that answers repetitive questions. Your business, we help you sell.');
+        } else {
+          document.title = metaAsli.judul;
+          document.querySelector('meta[name="description"]').setAttribute('content', metaAsli.deskripsi);
+        }
+        resetDemo();
+      }
+      document.getElementById('bahasa-id').addEventListener('click', function () { aturBahasa('id'); });
+      document.getElementById('bahasa-en').addEventListener('click', function () { aturBahasa('en'); });
+
+      var bahasaTersimpan = 'id';
+      try { bahasaTersimpan = localStorage.getItem('satset-bahasa') || 'id'; } catch (e) {}
+      var paramBahasa = new URLSearchParams(window.location.search).get('lang');
+      aturBahasa(paramBahasa === 'en' || paramBahasa === 'id' ? paramBahasa : bahasaTersimpan);
 
       // FAQ akordeon
       document.querySelectorAll('.faq-item').forEach(function (item) {
