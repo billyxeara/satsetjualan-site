@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Undangan Taman 3D, Dimas dan Laras, Satset Jualan</title>
+<meta name="description" content="Sampel undangan digital Taman 3D Satset Jualan, tamu menjelajahi taman sebelum membuka isi undangan.">
+<link rel="canonical" href="https://satsetjualan.my.id/undangan-taman-3d.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src https://cdn.jsdelivr.net; frame-src https://www.google.com; base-uri 'self'; form-action 'self'">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f4f8f1;color:#2c332a;line-height:1.6}
+.bahasa{position:fixed;top:12px;right:12px;z-index:30;display:flex;gap:6px}
+.bahasa button{border:1px solid #cfe0c8;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer}
+.bahasa button.aktif{background:#8A2432;color:#fff;border-color:#8A2432}
+.taman{position:relative;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(#dff0e2,#f7fbf2)}
+#kanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.sampul{position:absolute;inset:auto 16px 96px 16px;z-index:5;text-align:center;background:rgba(255,255,255,.9);border:1px solid #dcebd4;border-radius:24px;padding:22px 18px;box-shadow:0 18px 40px rgba(60,90,55,.18)}
+.kecil{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:#8A2432;font-weight:800;margin:0}
+h1{font-family:'Playfair Display',serif;color:#8A2432;font-size:clamp(38px,10vw,62px);line-height:1.05;margin:8px 0}
+.tamu{font-size:14px}.tamu b{display:block;font-size:18px}
+.tombol{display:inline-block;background:#8A2432;color:#fff;font-weight:800;padding:13px 24px;border-radius:999px;text-decoration:none;box-shadow:0 4px 0 #5e1621;border:0;font:inherit;cursor:pointer}
+.tombol:active{transform:translateY(2px);box-shadow:0 2px 0 #5e1621}
+.titik{position:absolute;left:0;right:0;bottom:14px;z-index:6;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px}
+.titik button{border:1px solid #cfe0c8;background:rgba(255,255,255,.94);border-radius:999px;padding:9px 15px;font:inherit;font-weight:700;cursor:pointer}
+.titik button.aktif{background:#8A2432;color:#fff;border-color:#8A2432}
+.label-titik{position:absolute;top:56px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(255,255,255,.92);border-radius:999px;padding:7px 16px;font-weight:800;color:#3d5a38;white-space:nowrap}
+main{max-width:640px;margin:auto;padding:26px 18px 64px}
+section{background:#fff;border:1px solid #e2eedd;border-radius:20px;padding:26px 22px;margin:18px 0;text-align:center}
+h2{font-family:'Playfair Display',serif;color:#8A2432;margin:0 0 10px;font-size:30px}
+.mundur{display:flex;gap:10px;justify-content:center;margin:16px 0}
+.mundur div{background:#f4f8f1;border-radius:14px;padding:10px 14px;min-width:64px}
+.mundur b{display:block;font-size:24px;color:#8A2432}
+iframe{width:100%;height:280px;border:0;border-radius:16px}
+.rekening{font-size:22px;font-weight:800;letter-spacing:.04em}
+.wa{background:#25D366;box-shadow:0 4px 0 #1da851}
+.catatan{font-size:14px;color:#6d7a6a}
+small{display:block;text-align:center;color:#7d8a7a;margin-top:26px}
+.fallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:30px;background:linear-gradient(#dff0e2,#fff)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bahasa"><button id="btn-id" class="aktif" type="button">ID</button><button id="btn-en" type="button">EN</button></div>
+
+<header class="taman" id="taman">
+<canvas id="kanvas" aria-label="Taman 3D yang bisa dijelajahi"></canvas>
+<div class="fallback" id="fallback"><div><p class="kecil" data-en="3D Garden">Taman 3D</p><h1>Dimas &amp; Laras</h1><p data-en="Your browser cannot show 3D, so here is the light version. The full invitation is below.">Browser kamu belum bisa menampilkan 3D, jadi ini versi ringkasnya. Isi undangan lengkap ada di bawah.</p></div></div>
+<p class="label-titik" id="label-titik">Gerbang Bunga</p>
+<div class="sampul">
+<p class="kecil" data-en="The Wedding Of">Undangan Pernikahan</p>
+<h1>Dimas &amp; Laras</h1>
+<p data-en="Saturday, 14 February 2027, Bandung">Sabtu, 14 Februari 2027, Bandung</p>
+<p class="tamu"><span data-en="Dear Mr. / Mrs. / Ms.">Kepada Yth. Bapak/Ibu/Saudara/i</span><b id="nama-tamu">Nama Tamu</b></p>
+<p class="catatan" data-en="Walk through our garden first, tap a stop below, then open the invitation.">Jalan-jalan dulu di taman kami, ketuk titik di bawah, lalu buka undangannya.</p>
+<a class="tombol" href="#isi" data-en="Open Invitation">Buka Undangan</a>
+</div>
+<nav class="titik" id="titik" aria-label="Titik taman"></nav>
+</header>
+
+<main id="isi">
+<section>
+<p class="kecil" data-en="Counting Down">Hitung Mundur</p>
+<h2 data-en="Until our day">Menuju hari kami</h2>
+<div class="mundur">
+<div><b id="hari">0</b><span data-en="Days">Hari</span></div>
+<div><b id="jam">0</b><span data-en="Hours">Jam</span></div>
+<div><b id="menit">0</b><span data-en="Minutes">Menit</span></div>
+<div><b id="detik">0</b><span data-en="Seconds">Detik</span></div>
+</div>
+</section>
+
+<section>
+<h2 data-en="Ceremony and Reception">Akad dan Resepsi</h2>
+<p><b data-en="Ceremony">Akad</b><br><span data-en="Saturday, 14 February 2027, 09.00 WIB">Sabtu, 14 Februari 2027, 09.00 WIB</span></p>
+<p><b data-en="Reception">Resepsi</b><br><span data-en="Saturday, 14 February 2027, 11.00 to 13.00 WIB">Sabtu, 14 Februari 2027, 11.00 sampai 13.00 WIB</span></p>
+<p data-en="Sample Hall, Bandung">Gedung Serbaguna Contoh, Bandung</p>
+<iframe title="Peta lokasi contoh" loading="lazy" src="https://www.google.com/maps?q=Bandung&amp;output=embed"></iframe>
+<p><a class="tombol" href="https://www.google.com/maps/search/?api=1&amp;query=Gedung+Serbaguna+Bandung" target="_blank" rel="noopener" data-en="Get Directions">Petunjuk Arah</a></p>
+</section>
+
+<section>
+<h2 data-en="Digital Envelope">Amplop Digital</h2>
+<p data-en="Your prayers are the greatest gift. If you wish to send a gift, you may use this sample account.">Doa restu adalah hadiah terindah. Bila berkenan mengirim tanda kasih, silakan lewat rekening contoh ini.</p>
+<p class="rekening" id="rekening">1234 5678 90</p>
+<p class="catatan" data-en="Sample Bank, Dimas Laras">Bank Contoh, atas nama Dimas Laras</p>
+<button class="tombol" id="salin" type="button" data-en="Copy Account Number">Salin Nomor Rekening</button>
+<p class="catatan" id="salin-status" role="status"></p>
+</section>
+
+<section>
+<h2 data-en="RSVP and Wishes">RSVP dan Ucapan</h2>
+<p data-en="Confirm your attendance and send your wishes through the couple WhatsApp.">Konfirmasi kehadiran dan kirim ucapan lewat WhatsApp mempelai.</p>
+<p><a class="tombol wa" href="https://wa.me/6281515682636?text=Halo%20Dimas%20dan%20Laras%2C%20saya%20konfirmasi%20kehadiran." data-en="Send RSVP">Kirim RSVP</a></p>
+</section>
+<small data-en="Sample 3D Garden model by Satset Jualan, fictional names and sample data.">Sampel model Taman 3D oleh Satset Jualan, nama fiktif dan data contoh.</small>
+</main>
+
+<script>
+(function(){
+var t=new URLSearchParams(location.search).get('to');if(t)document.getElementById('nama-tamu').textContent=t;
+var target=new Date('2027-02-14T09:00:00+07:00').getTime();
+function mundur(){var s=Math.max(0,Math.floor((target-Date.now())/1000));
+document.getElementById('hari').textContent=Math.floor(s/86400);
+document.getElementById('jam').textContent=Math.floor(s%86400/3600);
+document.getElementById('menit').textContent=Math.floor(s%3600/60);
+document.getElementById('detik').textContent=s%60;}
+mundur();setInterval(mundur,1000);
+document.getElementById('salin').addEventListener('click',function(){
+var teks=document.getElementById('rekening').textContent.replace(/\s/g,'');
+if(navigator.clipboard)navigator.clipboard.writeText(teks);
+document.getElementById('salin-status').textContent=document.documentElement.lang==='en'?'Copied.':'Tersalin.';});
+function bahasa(en){document.documentElement.lang=en?'en':'id';
+document.getElementById('btn-id').classList.toggle('aktif',!en);
+document.getElementById('btn-en').classList.toggle('aktif',en);
+document.querySelectorAll('[data-en]').forEach(function(el){
+if(!el.dataset.id)el.dataset.id=el.textContent;
+el.textContent=en?el.dataset.en:el.dataset.id;});
+if(window.aturLabelTitik)window.aturLabelTitik(en);}
+document.getElementById('btn-id').addEventListener('click',function(){bahasa(false)});
+document.getElementById('btn-en').addEventListener('click',function(){bahasa(true)});
+if(new URLSearchParams(location.search).get('lang')==='en')bahasa(true);
+})();
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+const kanvas=document.getElementById('kanvas');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:kanvas,antialias:true});}
+catch(e){document.getElementById('fallback').style.display='grid';throw e;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xdff0e2);
+scene.fog=new THREE.Fog(0xdff0e2,18,42);
+const camera=new THREE.PerspectiveCamera(55,1,0.1,100);
+scene.add(new THREE.HemisphereLight(0xffffff,0x9db98f,1.15));
+const matahari=new THREE.DirectionalLight(0xfff2d9,1.6);
+matahari.position.set(6,10,4);scene.add(matahari);
+const bahan={
+rumput:new THREE.MeshStandardMaterial({color:0x8fbf7a,roughness:1}),
+jalan:new THREE.MeshStandardMaterial({color:0xf3e5cf,roughness:1}),
+pagar:new THREE.MeshStandardMaterial({color:0x4e7d46,roughness:1}),
+putih:new THREE.MeshStandardMaterial({color:0xffffff,roughness:.7}),
+marun:new THREE.MeshStandardMaterial({color:0x8A2432,roughness:.7}),
+kayu:new THREE.MeshStandardMaterial({color:0x9a6b4f,roughness:1}),
+daun:new THREE.MeshStandardMaterial({color:0x5d9455,roughness:1}),
+air:new THREE.MeshStandardMaterial({color:0x9fd4e8,roughness:.25}),
+};
+function kotak(bahan,x,y,z,sx,sy,sz,ry=0){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),bahan);m.position.set(x,y,z);m.rotation.y=ry;scene.add(m);return m;}
+function bola(bahan,x,y,z,r){const m=new THREE.Mesh(new THREE.SphereGeometry(r,14,12),bahan);m.position.set(x,y,z);scene.add(m);return m;}
+function silinder(bahan,x,y,z,r,h){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,16),bahan);m.position.set(x,y,z);scene.add(m);return m;}
+const tanah=new THREE.Mesh(new THREE.CircleGeometry(24,40),bahan.rumput);
+tanah.rotation.x=-Math.PI/2;scene.add(tanah);
+kotak(bahan.jalan,0,0.02,-4,2.4,0.04,26);
+for(let z=7;z>-16;z-=1.6){kotak(bahan.putih,-1.35,0.05,z,0.28,0.1,0.9);kotak(bahan.putih,1.35,0.05,z,0.28,0.1,0.9);}
+// Gerbang bunga
+silinder(bahan.putih,-1.7,1.7,6,0.22,3.4);silinder(bahan.putih,1.7,1.7,6,0.22,3.4);
+const lengkung=new THREE.Mesh(new THREE.TorusGeometry(1.7,0.16,10,28,Math.PI),bahan.putih);
+lengkung.position.set(0,3.4,6);scene.add(lengkung);
+// Pilar dan pagar tanaman
+for(let z=3;z>=-13;z-=4){
+silinder(bahan.putih,-2.6,1.15,z,0.18,2.3);silinder(bahan.putih,2.6,1.15,z,0.18,2.3);
+bola(bahan.marun,-2.6,2.5,z,0.3);bola(bahan.marun,2.6,2.5,z,0.3);
+kotak(bahan.pagar,-3.4,0.55,z-2,1.1,1.1,3.4);kotak(bahan.pagar,3.4,0.55,z-2,1.1,1.1,3.4);
+}
+// Pohon dan bunga
+const warnaBunga=[0xe88ca0,0xf6c453,0xffffff,0xc86b8a];
+for(let i=0;i<70;i++){
+const sisi=i%2?1:-1,x=sisi*(2.1+Math.random()*4.5),z=7-Math.random()*24;
+bola(new THREE.MeshStandardMaterial({color:warnaBunga[i%4],roughness:.8}),x,0.28,z,0.16+Math.random()*0.12);
+}
+[[-6,2],[6,0],[-6.5,-6],[6.5,-8],[-5.5,-13],[5.5,-14]].forEach(function(p){
+silinder(bahan.kayu,p[0],1.1,p[1],0.22,2.2);
+bola(bahan.daun,p[0],3,p[1],1.35);bola(bahan.daun,p[0]-0.8,2.5,p[1]+0.3,0.9);bola(bahan.daun,p[0]+0.8,2.6,p[1]-0.2,0.95);
+});
+// Air mancur
+silinder(bahan.putih,0,0.35,-7,1.5,0.7);
+const air=silinder(bahan.air,0,0.74,-7,1.3,0.08);
+silinder(bahan.putih,0,1.15,-7,0.18,1.1);bola(bahan.marun,0,1.85,-7,0.32);
+// Gazebo ujung taman
+[[-1.8,-14.8],[1.8,-14.8],[-1.8,-17.4],[1.8,-17.4]].forEach(function(p){silinder(bahan.putih,p[0],1.5,p[1],0.16,3);});
+const atap=new THREE.Mesh(new THREE.ConeGeometry(3,1.5,4),bahan.marun);
+atap.position.set(0,3.8,-16.1);atap.rotation.y=Math.PI/4;scene.add(atap);
+kotak(bahan.putih,0,0.25,-16.1,4.4,0.5,3.4);
+bola(bahan.marun,0,1.35,-16.1,0.55);
+
+const titik=[
+{id:'Gerbang Bunga',en:'Flower Gate',pos:[0,2.1,11.5],lihat:[0,1.8,4]},
+{id:'Jalan Bunga',en:'Flower Path',pos:[0,2,-0.5],lihat:[0,1.4,-7]},
+{id:'Air Mancur',en:'Fountain',pos:[2.8,2.2,-4.2],lihat:[0,1,-7]},
+{id:'Gazebo',en:'Gazebo',pos:[0,2.1,-11.5],lihat:[0,1.8,-16.5]},
+];
+let aktif=0,awal=null,dari=null,ke=null,mulai=0;
+const nav=document.getElementById('titik'),label=document.getElementById('label-titik');
+function pergi(i){
+aktif=i;dari={pos:camera.position.clone(),lihat:targetLihat.clone()};
+ke={pos:new THREE.Vector3(...titik[i].pos),lihat:new THREE.Vector3(...titik[i].lihat)};
+mulai=performance.now();
+nav.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('aktif',j===i);});
+window.aturLabelTitik(document.documentElement.lang==='en');
+}
+window.aturLabelTitik=function(en){
+label.textContent=en?titik[aktif].en:titik[aktif].id;
+nav.querySelectorAll('button').forEach(function(b,j){b.textContent=en?titik[j].en:titik[j].id;});
+};
+titik.forEach(function(t,i){const b=document.createElement('button');b.type='button';b.textContent=t.id;
+b.addEventListener('click',function(){pergi(i);});nav.appendChild(b);});
+camera.position.set(...titik[0].pos);
+const targetLihat=new THREE.Vector3(...titik[0].lihat);
+nav.querySelector('button').classList.add('aktif');
+// Geser untuk menoleh sedikit
+let geserX=0,tekan=false,awalX=0;
+kanvas.addEventListener('pointerdown',function(e){tekan=true;awalX=e.clientX;});
+addEventListener('pointerup',function(){tekan=false;});
+kanvas.addEventListener('pointermove',function(e){if(tekan)geserX=Math.max(-0.6,Math.min(0.6,(e.clientX-awalX)/300));});
+function ukuran(){const w=kanvas.clientWidth,h=kanvas.clientHeight;
+renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',ukuran);ukuran();
+const kurangiGerak=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function gambar(waktu){
+requestAnimationFrame(gambar);
+if(ke){
+let p=Math.min(1,(waktu-mulai)/1400);p=p*p*(3-2*p);
+camera.position.lerpVectors(dari.pos,ke.pos,p);
+targetLihat.lerpVectors(dari.lihat,ke.lihat,p);
+if(p>=1)ke=null;
+}
+if(!kurangiGerak){air.position.y=0.74+Math.sin(waktu/500)*0.02;}
+const lihat=targetLihat.clone();lihat.x+=geserX*3;
+camera.lookAt(lihat);
+renderer.render(scene,camera);
+}
+requestAnimationFrame(gambar);
+</script>
+</body>
+</html>
