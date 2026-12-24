@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;margin:0;background:#fff;color:#222;line-height:1.6}
+html,body{overflow-x:hidden}body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;margin:0;background:#fff;color:#222;line-height:1.6}
 main{max-width:920px;margin:auto;padding:24px 18px 80px}
 nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .merek{font-weight:800;color:#8A2432;text-decoration:none;letter-spacing:.02em}
@@ -32,11 +32,11 @@ h1 .stabilo{background:linear-gradient(transparent 62%,#f3ccd2 62%);padding:0 2p
 .bukti span{border:1px solid #e7e7e7;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:#555}
 h2{color:#8A2432;margin:46px 0 6px;font-size:25px;line-height:1.25}
 .sub{color:#555;margin:0 0 18px;max-width:640px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin:20px 0}
 .produk{border:1px solid #e7e7e7;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff;transition:transform .18s,box-shadow .18s}
 .produk:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(138,36,50,.12)}
 .produk.hemat{border:2px solid #8A2432;position:relative}
-.produk img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#fff7f8}
+.produk img{width:100%;max-width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;display:block;background:#fff7f8}
 .isi{padding:16px;display:flex;flex-direction:column;flex:1}
 .label{display:inline-block;background:#8A2432;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:8px;align-self:flex-start}
 .produk h3{margin:0 0 6px;font-size:18px;line-height:1.35}
